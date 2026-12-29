@@ -100,6 +100,16 @@ class DrawerLensys extends ConsumerWidget {
             ),
             _item(
               context,
+              icon: Icons.dashboard,
+              label: 'Dashboard',
+              scale: scale,
+              onTap: () {
+                if (_noEmpresa(context, empresa)) return;
+                _goTo(context, DashboardScreen(empresa: empresa!));
+              },
+            ),
+            _item(
+              context,
               icon: Icons.insert_chart,
               label: 'Detalle Evaluación',
               scale: scale,
@@ -138,19 +148,6 @@ class DrawerLensys extends ConsumerWidget {
                     initialTabIndex: initialTabIndex < 0 ? 0 : initialTabIndex,
                     promedios: promediosPorDimension[dimensionActual],
                   ),
-                );
-              },
-            ),
-            _item(
-              context,
-              icon: Icons.dashboard,
-              label: 'Dashboard',
-              scale: scale,
-              onTap: () {
-                if (_noEmpresa(context, empresa)) return;
-                _goTo(
-                  context,
-                  DashboardScreen(empresa: empresa!, evaluacionId: empresa.id),
                 );
               },
             ),

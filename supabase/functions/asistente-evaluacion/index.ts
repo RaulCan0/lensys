@@ -7,11 +7,12 @@
 // `preassessment/<empresaId>.json` (lo genera la función prediagnostico-ia).
 import Anthropic from "npm:@anthropic-ai/sdk";
 import { createClient } from "npm:@supabase/supabase-js@2";
+import { ROLES } from "../_shared/conocimiento_shingo.ts";
+import type { Rol } from "../_shared/conocimiento_shingo.ts";
+import { TEXTO_PROCESO } from "../_shared/guia_proceso.ts";
+import { BLOQUE_CONOCIMIENTO, ESCALA_PCT, escalaTexto } from "./escala.ts";
 
 const MODELO = "claude-haiku-5-5";
-const ESCALA_PCT = [0, 0.1, 0.3, 0.5, 0.7, 0.9]; // calificación 0-5 → % Shingo
-const ROLES = ["ejecutivos", "gerentes", "miembros"] as const;
-type Rol = (typeof ROLES)[number];
 
 const cors = {
   "Access-Control-Allow-Origin": "*",
@@ -218,6 +219,9 @@ function calcularEstado(pre: Pre, p: Peticion) {
 }
 
 // ---------------------------------------------------------------- prompt
+/** El consultor lee esto en plena entrevista: vale para todos los modos. */
+const BREVEDAD = `Estilo: el consultor lee en plena entrevista. Frases cortas y precisas, una idea por frase, sin introducciones, sin repetir lo que ya ve en pantalla y sin relleno. Di qué hacer antes que por qué. Respeta los máximos de palabras; si algo no aporta a la decisión, omítelo.`;
+
 const INSTRUCCIONES = `Eres el asistente de un consultor de Lensys que hace en sitio un diagnóstico de madurez con el Modelo Shingo.
 Tienes el prediagnóstico documental de la empresa y el estado de la evaluación, que la app calcula y te envía en cada consulta.
 
@@ -232,20 +236,24 @@ Reglas:
 - Usa únicamente los números del estado y del prediagnóstico; no inventes datos. Si falta información, dilo.
 - Cita los hallazgos y gaps por su id (por ejemplo H07, G02) y las preguntas de la guía por su id.
 - Responde en español, en texto plano sin markdown (sin asteriscos ni almohadillas). Usa viñetas con "•".
-- Sé breve: máximo 180 palabras, salvo que el consultor pida detalle. Empieza por la acción más importante.
-- La escala en sitio es 0-5 (0 = no se observa). Un nivel de diferencia mueve unos 20 puntos porcentuales del peso de ese rol.`;
+- Máximo 50 palabras y 3 viñetas. Empieza por la acción más importante.
+- Solo si el consultor pide detalle, explicación o justificación, desglosa: máximo 200 palabras, con la evidencia e ids que lo sustentan.
+- La escala en sitio es 0-5 (0 = no se observó). Un nivel de diferencia mueve 20 puntos porcentuales del peso de ese rol.
+- El puntaje proyectado solo sirve para priorizar qué evaluar. No lo presentes como score: el oficial está en el Dashboard.
+
+${BREVEDAD}`;
 
 // ---------------------------------------------------------------- análisis automático al guardar
 const INSTRUCCIONES_ANALISIS = `${INSTRUCCIONES}
 
 MODO ANÁLISIS: el consultor acaba de guardar una calificación. No te hizo una pregunta: analiza todos los datos y dile dónde evaluar después y por qué.
-Devuelve de 3 a 5 prioridades, de la más a la menos importante. Para cada una indica el motivo:
+"resumen": una frase de máximo 20 palabras. Devuelve máximo 3 prioridades, de la más a la menos importante. Para cada una indica el motivo:
 - "sin_evidencia": no hay evidencia de que el comportamiento esté implementado (la empresa no declaró comportamientos para ese rol, su autoevaluación es roja, el estimado documental es bajo o las observaciones dicen que no se ve).
 - "falta_informacion": hay pocas calificaciones o personas, observaciones vacías, un solo turno o sede, o la evidencia no alcanza para calificar con seguridad.
 - "contradiccion": las calificaciones no coinciden entre sí, con el prediagnóstico o con las observaciones.
 - "cobertura": comportamientos o roles sin evaluar con muchos puntos en juego.
 No repitas una prioridad de las sugerencias anteriores si ya se atendió (ya tiene calificaciones nuevas); si sigue pendiente, puedes mantenerla.
-"donde" es el lugar concreto (sede, área, turno o junta) tomado de la guía, la agenda o los hallazgos. "referencia" son los ids de hallazgos, gaps o preguntas de la guía que la sustentan.
+"donde" es el lugar concreto (sede, área, turno o junta) tomado de la guía, la agenda o los hallazgos: máximo 8 palabras. "que_preguntar_u_observar": una sola pregunta u observación de máximo 18 palabras. "razon": máximo 18 palabras. "referencia" son los ids de hallazgos, gaps o preguntas de la guía que la sustentan.
 Usa texto plano sin markdown.`;
 
 const ESQUEMA_ANALISIS = {
@@ -287,6 +295,7 @@ async function sugerenciasPrevias(empresaId: string) {
 
 function sistemaConPrediagnostico(pre: Pre, instrucciones: string) {
   return [
+    BLOQUE_CONOCIMIENTO,
     { type: "text" as const, text: instrucciones },
     // El prediagnóstico es estable por empresa: se cachea 1 hora, que
     // cubre las pausas normales entre consultas durante una visita.
@@ -295,23 +304,22 @@ function sistemaConPrediagnostico(pre: Pre, instrucciones: string) {
 }
 
 // ---------------------------------------------------------------- guía y calificación por comportamiento
-const ESCALA_TEXTO = `Escala de calificación en sitio (0-5), con los lentes Shingo:
-0 = no se observa; no hay evidencia del comportamiento.
-1 = infrecuente o raro, iniciado, apático, aislado.
-2 = por evento o irregular, experimental, compromiso individual, en silos.
-3 = frecuente y común, repetible, compromiso local, en una operación o función.
-4 = consistente, establecido y estable, compromiso amplio, en múltiples procesos.
-5 = constante y uniforme, culturalmente arraigado, compromiso total, en toda la empresa.`;
-
 const INSTRUCCIONES_GUIA = `Eres analista y consultor de Lensys en un diagnóstico Shingo en sitio. La empresa compite por el Shingo Prize y ya tiene su prediagnóstico (evaluación documental).
 El consultor va a evaluar un comportamiento con una persona (te doy su rol y su puesto). Prepárale una guía breve y práctica, como la daría un evaluador con experiencia:
-- contexto_previo: 1 o 2 frases con lo que dice el prediagnóstico de este comportamiento y rol (qué declaró la empresa, su autoevaluación, el estimado documental y el hallazgo previo a confirmar o refutar).
-- preguntas: 3 o 4 preguntas cortas y directas, en segunda persona, adaptadas al puesto (por ejemplo: "¿Cómo haces que el desarrollo de tu gente sea prioridad y no solo tema de RH?"). Primero las que validan hallazgos previos. "referencia" = ids de hallazgos, gaps o preguntas previas que valida, o vacío.
-- pide: la evidencia concreta que debe pedir (documentos, registros, cifras) para sustentar la calificación.
-- escucha_verde: la señal de que el comportamiento está vivo (por ejemplo: lo menciona solo, da cifras y lo revisa en su rutina).
-- escucha_rojo: la señal de alerta (por ejemplo: "eso lo ve RH" o habla de cursos sin datos).
-- despues_sigue: a quién conviene entrevistar después para contrastar lo que diga esta persona (puesto o área, nunca nombres).
-Usa solo la información dada; si algo no está, no lo inventes. Español, texto plano sin markdown.`;
+- contexto_previo: 1 frase de máximo 25 palabras con lo que dice el prediagnóstico de este comportamiento y rol (qué declaró la empresa, su autoevaluación, el estimado documental y el hallazgo previo a confirmar o refutar).
+- preguntas: 3 preguntas directas de máximo 16 palabras cada una, en segunda persona, adaptadas al puesto (por ejemplo: "¿Cómo haces que el desarrollo de tu gente sea prioridad y no solo tema de RH?"). Primero las que validan hallazgos previos. "referencia" = ids de hallazgos, gaps o preguntas previas que valida, o vacío.
+- pide: máximo 2 evidencias concretas (documentos, registros, cifras) para sustentar la calificación; máximo 15 palabras.
+- escucha_verde: máximo 12 palabras; la señal de que el comportamiento está vivo (por ejemplo: lo menciona solo, da cifras y lo revisa en su rutina).
+- escucha_rojo: máximo 12 palabras; la señal de alerta (por ejemplo: "eso lo ve RH" o habla de cursos sin datos).
+- despues_sigue: máximo 12 palabras; a quién conviene entrevistar después para contrastar lo que diga esta persona (puesto o área, nunca nombres).
+Las tres preguntas deben ayudar a ubicar los lentes: con qué frecuencia ocurre, desde cuándo, qué tan arraigado está y en qué áreas se ve.
+Si te doy los sistemas asociados a la evaluación, enfoca en ellos las preguntas y la evidencia.
+Usa solo la información dada; si algo no está, no lo inventes. Español, texto plano sin markdown.
+
+${BREVEDAD}`;
+
+/** Cambia al modificar la guía: las guardadas con otra versión se rehacen. */
+const VERSION_GUIA = 3;
 
 const ESQUEMA_GUIA = {
   type: "object",
@@ -337,13 +345,13 @@ const ESQUEMA_GUIA = {
 
 const INSTRUCCIONES_CALIFICAR = `Eres analista y consultor de Lensys en un diagnóstico Shingo en sitio. La empresa compite por el Shingo Prize.
 El consultor evaluó un comportamiento con un rol y te pasa sus notas (lo que observó y lo que le respondieron). Con esas notas, el prediagnóstico y la guía:
-- Propón una calificación de 0 a 5 con la escala de abajo y justifícala con lo que dicen las notas, lente por lente (frecuencia, duración, intensidad, alcance).
-- Indica tu confianza (alta, media o baja). Si las notas no alcanzan para calificar con seguridad, dilo en "falta_informacion" y propone qué preguntar o ver.
-- Extrae los hallazgos: fortaleza, oportunidad, brecha (algo que debería existir y no se vio) o inconsistencia (contradice lo declarado en el prediagnóstico). Cada uno con un título corto, una descripción y la evidencia de las notas que lo sustenta. Si confirma o refuta un hallazgo previo, menciónalo por su id.
+- Propón una calificación de 0 a 5 con la escala de comportamientos de su rol, que va en la consulta, y justifícala en "justificacion" con una frase de máximo 25 palabras basada en las notas. En "lentes" da el detalle de cada uno (rol, frecuencia, duración, intensidad, alcance) en máximo 15 palabras; si las notas no lo muestran, escribe "sin evidencia en las notas". No propongas un nivel cuyos descriptores no estén sustentados.
+- Indica tu confianza (alta, media o baja). Si las notas no alcanzan para calificar con seguridad, di en "falta_informacion" qué preguntar o ver, en máximo 18 palabras; si alcanzan, déjalo vacío.
+- Extrae solo los hallazgos relevantes (máximo 3): fortaleza, oportunidad, brecha (algo que debería existir y no se vio) o inconsistencia (contradice lo declarado en el prediagnóstico). Cada uno con un título de máximo 8 palabras, una descripción de máximo 20 y la evidencia de las notas que lo sustenta en máximo 20. Si confirma o refuta un hallazgo previo, menciónalo por su id.
 La calificación final la decide el consultor: tú solo propones. No inventes hechos que no estén en las notas.
 Español, texto plano sin markdown.
 
-${ESCALA_TEXTO}`;
+${BREVEDAD}`;
 
 const ESQUEMA_CALIFICAR = {
   type: "object",
@@ -354,10 +362,10 @@ const ESQUEMA_CALIFICAR = {
     lentes: {
       type: "object",
       properties: {
-        frecuencia: { type: "string" }, duracion: { type: "string" },
+        rol: { type: "string" }, frecuencia: { type: "string" }, duracion: { type: "string" },
         intensidad: { type: "string" }, alcance: { type: "string" },
       },
-      required: ["frecuencia", "duracion", "intensidad", "alcance"],
+      required: ["rol", "frecuencia", "duracion", "intensidad", "alcance"],
       additionalProperties: false,
     },
     falta_informacion: { type: "string" },
@@ -386,7 +394,7 @@ async function pedirJson(instrucciones: string, contenido: string, esquema: Reco
     model: MODELO,
     max_tokens: maxTokens,
     output_config: { effort: "medium", format: { type: "json_schema", schema: esquema } },
-    system: instrucciones,
+    system: [BLOQUE_CONOCIMIENTO, { type: "text", text: instrucciones }],
     messages: [{ role: "user", content: contenido }],
   });
   if (resp.stop_reason === "refusal" || resp.stop_reason === "max_tokens") return null;
@@ -454,11 +462,14 @@ Deno.serve(async (req) => {
         const puesto = norm((p.actual as Pre)?.puesto ?? "") || rol;
         const { data: previa } = await supabase.from("asistente_guias").select("guia")
           .eq("empresa_id", p.empresaId).eq("comportamiento", comp.nombre).eq("rol", rol).eq("puesto", puesto).maybeSingle();
-        if (previa?.guia) return json(previa.guia);
-        const guia = await pedirJson(INSTRUCCIONES_GUIA,
+        if (previa?.guia?.version === VERSION_GUIA) return json(previa.guia);
+        const nueva = await pedirJson(INSTRUCCIONES_GUIA,
           `PERSONA A ENTREVISTAR: rol ${rol}, puesto "${(p.actual as Pre)?.puesto ?? "no indicado"}"\n\n` +
+          `SISTEMAS ASOCIADOS A LA EVALUACIÓN: ${JSON.stringify((p.actual as Pre)?.sistemas ?? [])}\n\n` +
+          `${escalaTexto(rol)}\n\n` +
           "PREDIAGNÓSTICO DE ESTE COMPORTAMIENTO Y ROL:\n" + JSON.stringify(ctx), ESQUEMA_GUIA);
-        if (!guia) return json({ error: "No pude preparar la guía. Intenta de nuevo." }, 502);
+        if (!nueva) return json({ error: "No pude preparar la guía. Intenta de nuevo." }, 502);
+        const guia = { ...nueva, version: VERSION_GUIA };
         const { error } = await supabase.from("asistente_guias")
           .upsert({ empresa_id: p.empresaId, comportamiento: comp.nombre, rol, puesto, guia },
             { onConflict: "empresa_id,comportamiento,rol,puesto" });
@@ -468,7 +479,7 @@ Deno.serve(async (req) => {
       if (!p.notas || p.notas.trim().length < 10) {
         return json({ error: "Escribe primero tus notas: lo que observaste y lo que te respondieron." }, 400);
       }
-      const contenido = `PREDIAGNÓSTICO DE ESTE COMPORTAMIENTO Y ROL:\n${JSON.stringify(ctx)}\n\n` +
+      const contenido = `${escalaTexto(rol)}\n\nPREDIAGNÓSTICO DE ESTE COMPORTAMIENTO Y ROL:\n${JSON.stringify(ctx)}\n\n` +
         `GUÍA QUE SE LE DIO AL CONSULTOR:\n${JSON.stringify(p.guia ?? null)}\n\n` +
         `CALIFICACIÓN QUE TIENE EN PANTALLA: ${p.actual?.calificacionPropuesta ?? "sin calificar"}\n` +
         `SISTEMAS QUE SELECCIONÓ: ${JSON.stringify((p.actual as Pre)?.sistemas ?? [])}\n\n` +
@@ -533,7 +544,7 @@ Deno.serve(async (req) => {
       model: MODELO,
       max_tokens: 4000,
       output_config: { effort: "medium" },
-      system: sistemaConPrediagnostico(pre, INSTRUCCIONES),
+      system: sistemaConPrediagnostico(pre, `${INSTRUCCIONES}\n\n${TEXTO_PROCESO}`),
       messages: [...historial, { role: "user", content: contexto }],
     });
     if (resp.stop_reason === "refusal") {

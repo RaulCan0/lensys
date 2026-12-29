@@ -17,7 +17,15 @@ class HorizontalBarSystemsChart extends StatelessWidget {
     required this.minY,
     required this.maxY,
     this.sistemasOrdenados = const [],
+    this.onToque,
+    this.seleccionado,
   });
+
+  /// Al tocar un elemento (o su nombre) avisa cuál, para filtrar.
+  final ValueChanged<String>? onToque;
+
+  /// Elemento elegido: los demás se ven atenuados.
+  final String? seleccionado;
 
   @override
   Widget build(BuildContext context) {
@@ -31,6 +39,10 @@ class HorizontalBarSystemsChart extends StatelessWidget {
         sistemas.asMap().entries.map((entry) {
           final index = entry.key;
           final sistema = entry.value;
+          Color tono(Color c) =>
+              seleccionado == null || seleccionado == sistema
+                  ? c
+                  : c.withAlpha(70);
           final levels = data[sistema] ?? {'E': 0.0, 'G': 0.0, 'M': 0.0};
 
           return BarChartGroupData(
@@ -40,19 +52,19 @@ class HorizontalBarSystemsChart extends StatelessWidget {
               BarChartRodData(
                 toY: levels['E'] ?? 0,
                 width: 16,
-                color: Colors.orange,
+                color: tono(Colors.orange),
                 borderRadius: BorderRadius.zero,
               ),
               BarChartRodData(
                 toY: levels['G'] ?? 0,
                 width: 16,
-                color: Colors.green,
+                color: tono(Colors.green),
                 borderRadius: BorderRadius.zero,
               ),
               BarChartRodData(
                 toY: levels['M'] ?? 0,
                 width: 16,
-                color: Colors.blue,
+                color: tono(Colors.blue),
                 borderRadius: BorderRadius.zero,
               ),
             ],
@@ -116,12 +128,24 @@ class HorizontalBarSystemsChart extends StatelessWidget {
                                 space: 12,
                                 child: SizedBox(
                                   width: 120,
-                                  child: Text(
-                                    formattedLabel,
-                                    style: const TextStyle(fontSize: 12),
-                                    textAlign: TextAlign.center,
-                                    softWrap: true,
-                                    overflow: TextOverflow.visible,
+                                  child: InkWell(
+                                    onTap:
+                                        onToque == null
+                                            ? null
+                                            : () => onToque!(sistema),
+                                    child: Text(
+                                      formattedLabel,
+                                      style: TextStyle(
+                                        fontSize: 12,
+                                        fontWeight:
+                                            seleccionado == sistema
+                                                ? FontWeight.bold
+                                                : null,
+                                      ),
+                                      textAlign: TextAlign.center,
+                                      softWrap: true,
+                                      overflow: TextOverflow.visible,
+                                    ),
                                   ),
                                 ),
                               );
@@ -143,6 +167,12 @@ class HorizontalBarSystemsChart extends StatelessWidget {
                     ),
                     barTouchData: BarTouchData(
                       enabled: true,
+                      touchCallback: (evento, r) {
+                        final i = r?.spot?.touchedBarGroupIndex;
+                        if (evento is FlTapUpEvent && i != null) {
+                          onToque?.call(sistemas[i]);
+                        }
+                      },
                       touchTooltipData: BarTouchTooltipData(
                         getTooltipItem: (group, groupIndex, rod, rodIndex) {
                           final valor = rod.toY;

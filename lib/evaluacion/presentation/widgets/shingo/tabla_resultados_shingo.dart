@@ -11,7 +11,14 @@ import 'package:lensys/evaluacion/domain/models/shingo_result_data.dart';
 class TablaResultadosShingo extends ConsumerStatefulWidget {
   final Map<String, ShingoResultData> resultados;
 
-  const TablaResultadosShingo({super.key, required this.resultados});
+  /// false cuando la evaluación está finalizada: se ve, pero no se edita.
+  final bool editable;
+
+  const TablaResultadosShingo({
+    super.key,
+    required this.resultados,
+    this.editable = true,
+  });
 
   @override
   ConsumerState<TablaResultadosShingo> createState() =>
@@ -66,7 +73,7 @@ class _TablaResultadosShingoState extends ConsumerState<TablaResultadosShingo> {
                                     ? const TextStyle(color: Colors.white)
                                     : null,
                           ),
-                          if (!r.esTotal)
+                          if (!r.esTotal && widget.editable)
                             IconButton(
                               icon: const Icon(Icons.edit, size: 18),
                               tooltip: 'Editar calificación',
@@ -155,6 +162,8 @@ class _TablaResultadosShingoState extends ConsumerState<TablaResultadosShingo> {
       setState(() {
         data.calificacion = result;
       });
+      // Se guarda y se actualizan las tablas y gráficas que la usan.
+      await ref.read(shingoProvider.notifier).guardar();
       // ignore: use_build_context_synchronously
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('Calificación actualizada a $result')),

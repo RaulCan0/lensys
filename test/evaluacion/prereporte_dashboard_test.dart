@@ -7,7 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lensys/evaluacion/application/repositorios.dart';
 import 'package:lensys/evaluacion/data/prediagnostico_repository.dart';
 import 'package:lensys/evaluacion/domain/models/empresa.dart';
-import 'package:lensys/evaluacion/presentation/screens/prereporte_screen.dart';
+import 'package:lensys/evaluacion/presentation/screens/prereporte_anterior_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Repositorio falso: devuelve un prereporte listo sin tocar Supabase.
@@ -32,7 +32,44 @@ class _RepoFalso extends PrediagnosticoRepository {
   ];
 }
 
+/// El análisis nuevo reemplazó al prereporte: el anterior está en historial.
+class _RepoReemplazado extends PrediagnosticoRepository {
+  _RepoReemplazado(this.copias);
+  final Map<String, Map<String, dynamic>> copias;
+
+  @override
+  Future<EstadoPrediagnostico> estado(String empresaId) async =>
+      const EstadoPrediagnostico(estado: 'listo', resultado: {'version': 2});
+  @override
+  Future<List<String>> copiasAnteriores(String empresaId) async =>
+      copias.keys.toList();
+  @override
+  Future<Map<String, dynamic>> leerCopia(String e, String copia) async =>
+      copias[copia]!;
+}
+
 void main() {
+  test(
+    'recupera el prereporte con pre-score que reemplazó el análisis',
+    () async {
+      final e = await _RepoReemplazado({
+        'c.json': {'version': 2},
+        'b.json': {
+          'prescore': {'total': 410},
+        },
+        'a.json': {
+          'prescore': {'total': 300},
+        },
+      }).estadoConPuntaje('e1');
+      expect(e.listo, isTrue);
+      expect(e.resultado!['prescore']['total'], 410);
+      expect(
+        (await _RepoReemplazado({}).estadoConPuntaje('e1')).listo,
+        isFalse,
+      );
+    },
+  );
+
   testWidgets('el dashboard del prereporte muestra todas las pestañas', (
     t,
   ) async {
@@ -63,7 +100,7 @@ void main() {
             _RepoFalso(resultado),
           ),
         ],
-        child: MaterialApp(home: PrereporteScreen(empresa: empresa)),
+        child: MaterialApp(home: PrereporteAnteriorScreen(empresa: empresa)),
       ),
     );
     // La carga intenta sincronizar con Supabase (falla en la prueba y se

@@ -53,6 +53,10 @@ class _AsistenteEvaluacionSheetState
     '¿Hay calificaciones que debo revisar?',
   ];
 
+  /// Las respuestas son breves; con esto el asistente desglosa la última.
+  static const _pedirDetalle =
+      'Desglosa tu última respuesta: detalle y evidencia que la justifica';
+
   final _mensajes = <MensajeAsistente>[];
   final _input = TextEditingController();
   final _scroll = ScrollController();
@@ -221,11 +225,18 @@ class _AsistenteEvaluacionSheetState
                 scrollDirection: Axis.horizontal,
                 padding: const EdgeInsets.symmetric(horizontal: 8),
                 children: [
-                  for (final s in _sugerencias)
+                  for (final s in [
+                    if (_mensajes.isNotEmpty && !_mensajes.last.esUsuario)
+                      _pedirDetalle,
+                    ..._sugerencias,
+                  ])
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 4),
                       child: ActionChip(
-                        label: Text(s, style: const TextStyle(fontSize: 12)),
+                        label: Text(
+                          s == _pedirDetalle ? 'Ver detalle' : s,
+                          style: const TextStyle(fontSize: 12),
+                        ),
                         onPressed: _cargando ? null : () => _enviar(s),
                       ),
                     ),

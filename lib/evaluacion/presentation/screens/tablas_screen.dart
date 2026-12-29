@@ -113,7 +113,6 @@ class _TablasDimensionScreenState extends ConsumerState<TablasDimensionScreen>
                   MaterialPageRoute(
                     builder:
                         (_) => DashboardScreen(
-                          evaluacionId: widget.evaluacionId,
                           empresa: widget.empresa,
                         ),
                   ),

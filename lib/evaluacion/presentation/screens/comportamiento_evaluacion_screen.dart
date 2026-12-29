@@ -13,7 +13,6 @@ import 'package:lensys/evaluacion/presentation/widgets/drawer_lensys.dart';
 import 'package:lensys/evaluacion/application/text_size_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:lensys/evaluacion/presentation/widgets/comportamiento/analisis_asistente_sheet.dart';
-import 'package:lensys/evaluacion/presentation/widgets/comportamiento/asistente_evaluacion_sheet.dart';
 import 'package:lensys/evaluacion/presentation/widgets/comportamiento/boton_evaluacion.dart';
 import 'package:lensys/evaluacion/presentation/widgets/comportamiento/panel_asistente_comportamiento.dart';
 import 'package:lensys/evaluacion/data/asistente_repository.dart';
@@ -59,6 +58,10 @@ class _ComportamientoEvaluacionScreenState
   final observacionController = TextEditingController();
   List<String> sistemasSeleccionados = [];
 
+  /// Los sistemas en pantalla son los del comportamiento, sin que el
+  /// evaluador los haya cambiado.
+  bool _sistemasPorDefecto = false;
+
   /// Hallazgos propuestos por el asistente que el consultor dejó marcados.
   List<HallazgoSugerido> _hallazgosAceptados = const [];
 
@@ -91,12 +94,32 @@ class _ComportamientoEvaluacionScreenState
       evidenciaUrl = c.evidenciaUrl;
     } else {
       calificacion = 0;
+      sistemasSeleccionados = ShingoCatalogo.sistemasDe(
+        widget.principio.benchmarkComportamiento.split(':').first,
+      );
+      _sistemasPorDefecto = true;
     }
   }
 
-  Future<void> _saveSelectedSystems(List<String> selected) async {
-    setState(() => sistemasSeleccionados = List.from(selected));
-    // Sincroniza la dimensión actual para todos los dispositivos de la empresa
+  void _cambiarSistemas(List<String> elegidos) => setState(() {
+    sistemasSeleccionados = elegidos;
+    _sistemasPorDefecto = false;
+  });
+
+  Future<void> _elegirSistemas() async {
+    final seleccion = await showModalBottomSheet<List<String>>(
+      context: context,
+      isScrollControlled: true,
+      builder:
+          (_) => SistemasScreen(
+            iniciales: sistemasSeleccionados,
+            onSeleccionar:
+                (s) => Navigator.pop(context, [
+                  for (final e in s) e['nombre'].toString(),
+                ]),
+          ),
+    );
+    if (seleccion != null && mounted) _cambiarSistemas(seleccion);
   }
 
   void _showAlert(String title, String message) {
@@ -193,6 +216,14 @@ class _ComportamientoEvaluacionScreenState
               ),
         );
         editar = resp ?? false;
+      }
+
+      // Al modificar una calificación previa no se cambian sus sistemas por
+      // los del comportamiento si el evaluador no los tocó.
+      if (_sistemasPorDefecto &&
+          existente != null &&
+          existente.sistemas.isNotEmpty) {
+        sistemasSeleccionados = List.of(existente.sistemas);
       }
 
       final calObj = Calificacion(
@@ -354,82 +385,27 @@ class _ComportamientoEvaluacionScreenState
               ),
             ),
             const SizedBox(height: 8),
-            // Guía y Sistemas asociados
-            Row(
-              children: [
-                Expanded(
-                  child: BotonEvaluacion(
-                    icono: Icons.help_outline,
-                    texto: 'Guía',
-                    scaleFactor: scaleFactor,
-                    onPressed:
-                        () => _showAlert('Guía', widget.principio.preguntas),
-                  ),
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: BotonEvaluacion(
-                    icono: Icons.settings,
-                    texto: 'Sistemas asociados',
-                    scaleFactor: scaleFactor,
-                    onPressed:
-                        isSaving
-                            ? null
-                            : () async {
-                              final seleccion = await showModalBottomSheet<
-                                List<String>
-                              >(
-                                context: context,
-                                isScrollControlled: true,
-                                builder:
-                                    (_) => SistemasScreen(
-                                      onSeleccionar:
-                                          (s) => Navigator.pop(
-                                            context,
-                                            s
-                                                .map(
-                                                  (e) => e['nombre'].toString(),
-                                                )
-                                                .toList(),
-                                          ),
-                                    ),
-                              );
-                              if (seleccion != null) {
-                                await _saveSelectedSystems(seleccion);
-                              }
-                            },
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 8),
+            // Guía y sistemas de esta evaluación
             SizedBox(
               width: double.infinity,
               child: BotonEvaluacion(
-                icono: Icons.auto_awesome,
-                texto: 'Asistente de evaluación',
+                icono: Icons.help_outline,
+                texto: 'Guía',
                 scaleFactor: scaleFactor,
-                onPressed:
-                    () => mostrarAsistenteEvaluacion(
-                      context,
-                      empresaId: widget.empresaId,
-                      leerActual:
-                          () => {
-                            'dimensionId': widget.dimensionId,
-                            'principio': widget.principio.nombre,
-                            'comportamiento':
-                                widget.principio.benchmarkComportamiento
-                                    .split(':')
-                                    .first
-                                    .trim(),
-                            'cargo': widget.asociado.cargo,
-                            'calificacionPropuesta': calificacion,
-                            'observacionBorrador':
-                                observacionController.text.trim(),
-                          },
-                    ),
+                onPressed: () => _showAlert('Guía', widget.principio.preguntas),
               ),
             ),
+            SistemasSeleccionados(
+              sistemas: sistemasSeleccionados,
+              scaleFactor: scaleFactor,
+              onQuitar:
+                  (s) => _cambiarSistemas([
+                    for (final x in sistemasSeleccionados)
+                      if (x != s) x,
+                  ]),
+              onAgregar: isSaving ? null : _elegirSistemas,
+            ),
+            const SizedBox(height: 8),
             PanelAsistenteComportamiento(
               empresaId: widget.empresaId,
               scaleFactor: scaleFactor,
@@ -501,34 +477,6 @@ class _ComportamientoEvaluacionScreenState
               ),
             ],
 
-            // Sugeridos por comportamiento
-            if (ShingoCatalogo.sistemasRecomendadosPorComportamiento
-                .containsKey(
-                  widget.principio.benchmarkComportamiento
-                      .split(':')
-                      .first
-                      .trim(),
-                )) ...[
-              const SizedBox(height: 8),
-              Text(
-                ShingoCatalogo
-                    .sistemasRecomendadosPorComportamiento[widget
-                        .principio
-                        .benchmarkComportamiento
-                        .split(':')
-                        .first
-                        .trim()]!
-                    .replaceAll('\\n', ', '),
-                style: TextStyle(
-                  color: const Color(0xFF003056),
-                  fontSize: 13 * scaleFactor,
-                  fontWeight: FontWeight.bold,
-                ),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-              ),
-            ],
-
             const SizedBox(height: 16),
             Row(
               children: [
@@ -552,16 +500,6 @@ class _ComportamientoEvaluacionScreenState
                 ),
               ],
             ),
-
-            if (sistemasSeleccionados.isNotEmpty)
-              SistemasSeleccionados(
-                sistemas: sistemasSeleccionados,
-                scaleFactor: scaleFactor,
-                onQuitar:
-                    (s) => _saveSelectedSystems(
-                      List<String>.from(sistemasSeleccionados)..remove(s),
-                    ),
-              ),
 
             const SizedBox(height: 24),
             Center(

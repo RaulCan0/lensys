@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lensys/evaluacion/application/repositorios.dart';
 import 'package:lensys/evaluacion/data/asistente_repository.dart';
 import 'package:lensys/evaluacion/data/conexion.dart';
+import 'package:lensys/evaluacion/presentation/widgets/comportamiento/boton_detalle.dart';
 
 const _azul = Color(0xFF003056);
 
@@ -55,6 +56,10 @@ class _PanelAsistenteComportamientoState
   String? _errorSugerencia;
   bool _analizando = false;
   final Set<int> _aceptados = {};
+
+  /// El detalle se muestra solo si el evaluador lo pide.
+  bool _detalleGuia = false;
+  bool _detalleSugerencia = false;
 
   @override
   void initState() {
@@ -236,12 +241,6 @@ class _PanelAsistenteComportamientoState
     final estilo = TextStyle(fontSize: 13.5 * f);
     final negrita = TextStyle(fontSize: 13.5 * f, fontWeight: FontWeight.bold);
     return [
-      if (g.contextoPrevio.isNotEmpty)
-        Text(
-          g.contextoPrevio,
-          style: TextStyle(fontSize: 12.5 * f, color: Colors.black54),
-        ),
-      const SizedBox(height: 6),
       for (final (i, p) in g.preguntas.indexed)
         Padding(
           padding: const EdgeInsets.only(top: 4),
@@ -249,7 +248,7 @@ class _PanelAsistenteComportamientoState
             TextSpan(
               children: [
                 TextSpan(text: '${i + 1}. ${p.texto}', style: estilo),
-                if (p.referencia.isNotEmpty)
+                if (_detalleGuia && p.referencia.isNotEmpty)
                   TextSpan(
                     text: '  (${p.referencia})',
                     style: TextStyle(fontSize: 11 * f, color: Colors.black45),
@@ -269,7 +268,25 @@ class _PanelAsistenteComportamientoState
           ),
         ),
       ],
-      if (g.escuchaVerde.isNotEmpty || g.escuchaRojo.isNotEmpty) ...[
+      if (g.contextoPrevio.isNotEmpty ||
+          g.escuchaVerde.isNotEmpty ||
+          g.escuchaRojo.isNotEmpty ||
+          g.despuesSigue.isNotEmpty)
+        BotonDetalle(
+          abierto: _detalleGuia,
+          onCambio: (v) => setState(() => _detalleGuia = v),
+        ),
+      if (_detalleGuia && g.contextoPrevio.isNotEmpty)
+        Text.rich(
+          TextSpan(
+            children: [
+              TextSpan(text: 'Antes de la visita: ', style: negrita),
+              TextSpan(text: g.contextoPrevio, style: estilo),
+            ],
+          ),
+        ),
+      if (_detalleGuia &&
+          (g.escuchaVerde.isNotEmpty || g.escuchaRojo.isNotEmpty)) ...[
         const SizedBox(height: 6),
         Text.rich(
           TextSpan(
@@ -287,7 +304,7 @@ class _PanelAsistenteComportamientoState
           ),
         ),
       ],
-      if (g.despuesSigue.isNotEmpty) ...[
+      if (_detalleGuia && g.despuesSigue.isNotEmpty) ...[
         const SizedBox(height: 6),
         Text.rich(
           TextSpan(
@@ -329,11 +346,6 @@ class _PanelAsistenteComportamientoState
         ],
       ),
       Text(s.justificacion, style: TextStyle(fontSize: 13 * f)),
-      for (final e in s.lentes.entries)
-        Text(
-          '• ${e.key[0].toUpperCase()}${e.key.substring(1)}: ${e.value}',
-          style: TextStyle(fontSize: 12.5 * f),
-        ),
       if (s.faltaInformacion.trim().isNotEmpty) ...[
         const SizedBox(height: 6),
         Text(
@@ -341,6 +353,16 @@ class _PanelAsistenteComportamientoState
           style: TextStyle(fontSize: 12.5 * f, color: const Color(0xFFB8860B)),
         ),
       ],
+      BotonDetalle(
+        abierto: _detalleSugerencia,
+        onCambio: (v) => setState(() => _detalleSugerencia = v),
+      ),
+      if (_detalleSugerencia)
+        for (final e in s.lentes.entries)
+          Text(
+            '• ${e.key[0].toUpperCase()}${e.key.substring(1)}: ${e.value}',
+            style: TextStyle(fontSize: 12.5 * f),
+          ),
       if (s.hallazgos.isNotEmpty) ...[
         const SizedBox(height: 10),
         Text(
@@ -367,13 +389,17 @@ class _PanelAsistenteComportamientoState
                 color: _tipos[h.tipo]?.$2,
               ),
             ),
-            subtitle: Text(
-              [
-                h.descripcion,
-                if (h.evidencia.isNotEmpty) 'Evidencia: ${h.evidencia}',
-              ].join('\n'),
-              style: TextStyle(fontSize: 12 * f),
-            ),
+            subtitle:
+                _detalleSugerencia
+                    ? Text(
+                      [
+                        h.descripcion,
+                        if (h.evidencia.isNotEmpty)
+                          'Evidencia: ${h.evidencia}',
+                      ].join('\n'),
+                      style: TextStyle(fontSize: 12 * f),
+                    )
+                    : null,
           ),
       ],
     ];

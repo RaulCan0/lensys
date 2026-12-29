@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -75,13 +76,23 @@ class PrediagnosticoRepository {
     ]);
   }
 
-  Future<Map<String, dynamic>> _invocar(Map<String, dynamic> body) async {
+  /// Supabase responde 546 cuando corta una llamada por tiempo. Repetir un
+  /// paso es seguro: cada uno guarda su propio resultado.
+  static const _cortadaPorTiempo = 546;
+
+  Future<Map<String, dynamic>> _invocar(
+    Map<String, dynamic> body, {
+    int reintentos = 0,
+  }) async {
     try {
       final r = await _client.functions.invoke('prediagnostico-ia', body: body);
       final d = r.data;
       if (d is Map) return d.cast<String, dynamic>();
       throw Exception('Respuesta inesperada del servidor.');
     } on FunctionException catch (e) {
+      if (e.status == _cortadaPorTiempo && reintentos > 0) {
+        return _invocar(body, reintentos: reintentos - 1);
+      }
       final d = e.details;
       throw Exception(
         d is Map && d['error'] is String
@@ -123,7 +134,7 @@ class PrediagnosticoRepository {
       'empresaId': empresaId,
       'empresaNombre': empresaNombre,
       'paso': k,
-    });
+    }, reintentos: 2);
     return d['listo'] == true;
   }
 
@@ -145,6 +156,47 @@ class PrediagnosticoRepository {
           if (d is Map) d.cast<String, dynamic>(),
       ],
     );
+  }
+
+  static bool _conPuntaje(Map<String, dynamic>? r) =>
+      r != null && ((r['version'] as num?) ?? 1) < 2;
+
+  /// Prereporte con pre-score, el que muestra `PrereporteAnteriorScreen`. El análisis
+  /// actual ya no lo genera: si lo reemplazó, se lee la copia más reciente de
+  /// `historial/`. Pendiente si la empresa nunca tuvo uno.
+  Future<EstadoPrediagnostico> estadoConPuntaje(String empresaId) async {
+    final actual = await estado(empresaId);
+    if (actual.resultado == null || _conPuntaje(actual.resultado)) {
+      return actual;
+    }
+    for (final copia in await copiasAnteriores(empresaId)) {
+      final r = await leerCopia(empresaId, copia);
+      if (_conPuntaje(r)) {
+        return EstadoPrediagnostico(estado: 'listo', resultado: r);
+      }
+    }
+    return EstadoPrediagnostico.pendiente;
+  }
+
+  static String _historial(String empresaId) => 'historial/$empresaId';
+
+  /// Copias de prerreportes reemplazados, de la más reciente a la más antigua.
+  Future<List<String>> copiasAnteriores(String empresaId) async {
+    final lista = await _client.storage
+        .from(_bucket)
+        .list(path: _historial(empresaId));
+    return [
+      for (final f in lista)
+        if (f.name.endsWith('.json') && !f.name.endsWith('-asistente.json'))
+          f.name,
+    ]..sort((a, b) => b.compareTo(a));
+  }
+
+  Future<Map<String, dynamic>> leerCopia(String empresaId, String copia) async {
+    final bytes = await _client.storage
+        .from(_bucket)
+        .download('${_historial(empresaId)}/$copia');
+    return (jsonDecode(utf8.decode(bytes)) as Map).cast<String, dynamic>();
   }
 
   /// Hallazgos guardados durante el diagnóstico en sitio.

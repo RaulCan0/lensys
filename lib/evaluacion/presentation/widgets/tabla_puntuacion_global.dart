@@ -55,20 +55,21 @@ class TablaPuntuacionGlobal extends StatelessWidget {
     return _porcentajeCargo(dimensionId, cargo) / 100.0 * puntosPosibles;
   }
 
-  double _promedioGeneralDimension(String dimensionId) {
-    final mapa = promediosPorDimension[dimensionId];
-    if (mapa == null || mapa.isEmpty) return 0.0;
-
-    final Map<String, double> norm = {};
-    for (final e in mapa.entries) {
-      final k = _normalizeCargo(e.key);
-      if (k == 'EJECUTIVOS' || k == 'GERENTES' || k == 'MIEMBROS DE EQUIPO') {
-        norm[k] = e.value;
-      }
+  /// Puntos de una dimensión: la suma de los puntos de sus tres cargos, igual
+  /// que el TOTAL de la tabla.
+  static double puntosDimension(
+    Map<String, Map<String, double>> promedios,
+    String dimensionId,
+  ) {
+    final tabla = TablaPuntuacionGlobal(promediosPorDimension: promedios);
+    final s = sections.firstWhere((s) => s['dimensionId'] == dimensionId);
+    final comps = (s['comps'] as List).cast<String>();
+    final puntos = (s['puntos'] as List).cast<double>();
+    var total = 0.0;
+    for (var i = 0; i < comps.length; i++) {
+      total += tabla._puntosCargo(dimensionId, comps[i], puntos[i]);
     }
-
-    if (norm.isEmpty) return 0.0;
-    return norm.values.reduce((a, b) => a + b) / norm.length;
+    return total;
   }
 
   @override
@@ -89,9 +90,8 @@ class TablaPuntuacionGlobal extends StatelessWidget {
       final p1 = _puntosCargo(dimensionId, comps[1], puntos[1]);
       final p2 = _puntosCargo(dimensionId, comps[2], puntos[2]);
 
-      final promDim = _promedioGeneralDimension(dimensionId).clamp(0.0, 5.0);
-      final ptsDim = (promDim / 5.0) * maxDim;
-      final pctDim = (promDim / 5.0) * 100.0;
+      final ptsDim = p0 + p1 + p2;
+      final pctDim = ptsDim / maxDim * 100.0;
 
       totalPuntosObtenidos += (p0 + p1 + p2);
       totalPuntosPosibles += (puntos[0] + puntos[1] + puntos[2]);

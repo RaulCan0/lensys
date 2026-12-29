@@ -168,7 +168,6 @@ class _DetallesEvaluacionScreenState extends State<DetallesEvaluacionScreen>
                   builder:
                       (_) => DashboardScreen(
                         empresa: widget.empresa,
-                        evaluacionId: widget.evaluacionId,
                       ),
                 ),
               );

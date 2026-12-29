@@ -42,7 +42,12 @@ class MultiRingChart extends StatelessWidget {
         final double centerRadius = maxRadius * 0.3;
 
         return Padding(
-          padding: const EdgeInsets.fromLTRB(16, 60, 16, 16), // 👈 BAJADO 60px
+          padding: EdgeInsets.fromLTRB(
+            isMobile ? 0 : 16,
+            isMobile ? 0 : 60,
+            isMobile ? 0 : 16,
+            isMobile ? 0 : 16,
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -167,22 +172,24 @@ class MultiRingChart extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(width: 8),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        nombre,
-                        style: const TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.bold,
-                          color: Color(0xFF003056),
+                  Flexible(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          nombre,
+                          style: const TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.bold,
+                            color: Color(0xFF003056),
+                          ),
                         ),
-                      ),
-                      Text(
-                        '${puntosCalculados.round()}/${totalPuntos.round()} pts',
-                        style: const TextStyle(fontSize: 13),
-                      ),
-                    ],
+                        Text(
+                          '${puntosCalculados.round()}/${totalPuntos.round()} pts',
+                          style: const TextStyle(fontSize: 13),
+                        ),
+                      ],
+                    ),
                   ),
                 ],
               ),

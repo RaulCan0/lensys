@@ -234,15 +234,37 @@ class EvaluacionCacheService {
     return promedios;
   }
 
-  Future<void> guardarObservaciones(Map<String, String> observaciones) async {
+  /// Hojas de resultados de una empresa. Sin [empresaId] es la clave que
+  /// usaban las versiones anteriores, común a todas las empresas.
+  static String _claveObservaciones(String? empresaId) =>
+      empresaId == null ? _keyObservaciones : '${_keyObservaciones}_$empresaId';
+
+  static String _claveRechazadas(String empresaId) =>
+      '${_keyObservaciones}_ajenas_$empresaId';
+
+  /// Se dijo que las hojas guardadas sin empresa no son de [empresaId].
+  Future<void> rechazarObservaciones(String empresaId) async {
     await init();
-    final encoded = jsonEncode(observaciones);
-    await _prefs!.setString(_keyObservaciones, encoded);
+    await _prefs!.setBool(_claveRechazadas(empresaId), true);
   }
 
-  Future<Map<String, String>> cargarObservaciones() async {
+  Future<bool> observacionesRechazadas(String empresaId) async {
     await init();
-    final raw = _prefs!.getString(_keyObservaciones);
+    return _prefs!.getBool(_claveRechazadas(empresaId)) ?? false;
+  }
+
+  Future<void> guardarObservaciones(
+    Map<String, String> observaciones, {
+    String? empresaId,
+  }) async {
+    await init();
+    final encoded = jsonEncode(observaciones);
+    await _prefs!.setString(_claveObservaciones(empresaId), encoded);
+  }
+
+  Future<Map<String, String>> cargarObservaciones({String? empresaId}) async {
+    await init();
+    final raw = _prefs!.getString(_claveObservaciones(empresaId));
     if (raw == null || raw.isEmpty) {
       return {};
     }

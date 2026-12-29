@@ -11,7 +11,8 @@ const _azul = Color(0xFF003056);
 
 /// Al crear la evaluación: se suben los documentos que entregó la empresa
 /// (prereporte, resultados, principios, reportes de sistemas...) y la IA
-/// arma el prereporte con el método Shingo.
+/// llena el prerreporte. El consultor no captura nada ni vuelve a cargar las
+/// referencias Shingo: ya son parte del análisis.
 class DocumentosEvaluacionScreen extends ConsumerStatefulWidget {
   const DocumentosEvaluacionScreen({super.key, required this.empresa});
 
@@ -86,8 +87,13 @@ class _DocumentosEvaluacionScreenState
     }
     if (!mounted) return;
     setState(() => _subiendo = false);
-    _mensaje('$subidos documento(s) subidos');
-    _recargar();
+    await _recargar();
+    // Al agregar documentos el prerreporte se actualiza solo: se leen los
+    // nuevos y se reutiliza lo ya leído de los demás.
+    if (subidos > 0 && mounted) {
+      _mensaje('$subidos documento(s) subidos');
+      await _analizar(reiniciar: true);
+    }
   }
 
   Future<void> _borrar(FileObject f) async {
@@ -150,12 +156,10 @@ class _DocumentosEvaluacionScreenState
       }
 
       int k(Map<String, dynamic> p) => (p['k'] as num).toInt();
-      // 1) Documentos y comportamientos: de 3 en 3.
+      // 1) Lectura de los documentos: de 3 en 3.
       final porDocumento = [
         for (final p in plan)
-          if ((p['tipo'] == 'doc' || p['tipo'] == 'comp') &&
-              !hechos.contains(k(p)))
-            p,
+          if (p['paralelo'] == true && !hechos.contains(k(p))) p,
       ];
       var siguiente = 0;
       Future<void> trabajador() async {
@@ -170,18 +174,15 @@ class _DocumentosEvaluacionScreenState
 
       await Future.wait([for (var i = 0; i < 3; i++) trabajador()]);
       if (!mounted) return;
-      // 2) Síntesis, guía y cálculo: en orden.
+      // 2) Checklist, hallazgos, logros, Gemba y guía: en orden.
       for (final p in plan) {
-        if (p['tipo'] == 'doc' ||
-            p['tipo'] == 'comp' ||
-            hechos.contains(k(p))) {
-          continue;
-        }
+        if (hechos.contains(k(p))) continue;
         avance('${p['etiqueta']}');
         await _repo.paso(widget.empresa.id, widget.empresa.nombre, k(p));
         hechos.add(k(p));
       }
       await _recargar();
+      if (mounted && _estado.listo) _verPrereporte();
     } catch (e) {
       _mensaje('El análisis se detuvo: $e. Puedes continuarlo.');
       await _recargar();
@@ -220,8 +221,8 @@ class _DocumentosEvaluacionScreenState
                     'Sube los documentos que entregó la empresa: solicitud de '
                     'información respondida, reporte de sistemas y '
                     'comportamientos, resultados (Excel), principios, informes. '
-                    'La IA los analiza con el método Shingo y arma el '
-                    'prereporte. Formatos: PDF, Word, PowerPoint, Excel, '
+                    'La IA los clasifica y llena el prerreporte '
+                    'automáticamente. Formatos: PDF, Word, PowerPoint, Excel, '
                     'imágenes.',
                   ),
                   const SizedBox(height: 12),
@@ -280,6 +281,18 @@ class _DocumentosEvaluacionScreenState
     return 'Sin analizar';
   }
 
+  /// Hay documentos agregados o quitados después del último análisis.
+  bool get _documentosCambiaron {
+    if (!_estado.listo || _corriendo) return false;
+    final analizados = {
+      for (final d in _estado.documentos)
+        if (d['nombre'] != 'Aviso') '${d['nombre']}',
+    };
+    final actuales = {for (final f in _documentos) f.name};
+    return analizados.length != actuales.length ||
+        !analizados.containsAll(actuales);
+  }
+
   Widget _tarjetaEstado() {
     final e = _estado;
     final hayDocs = _documentos.isNotEmpty;
@@ -293,9 +306,9 @@ class _DocumentosEvaluacionScreenState
             Text(
               switch (e.estado) {
                 'analizando' => 'La IA está analizando los documentos',
-                'listo' => 'Prereporte listo',
+                'listo' => 'Prerreporte listo',
                 'error' => 'El análisis no terminó',
-                _ => 'Prereporte pendiente',
+                _ => 'Prerreporte pendiente',
               },
               style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
             ),
@@ -317,10 +330,10 @@ class _DocumentosEvaluacionScreenState
               ),
             ],
             if (e.estado == 'error') Text(e.error ?? 'Error desconocido'),
-            if (e.listo)
-              Text(
-                'Pre-score documental: '
-                '${(e.resultado!['prescore'] as Map?)?['total'] ?? '-'} / 1,000',
+            if (_documentosCambiaron)
+              const Text(
+                'Los documentos cambiaron desde el último análisis. Vuelve a '
+                'analizar para actualizar el prerreporte.',
               ),
             const SizedBox(height: 12),
             Wrap(
@@ -354,7 +367,7 @@ class _DocumentosEvaluacionScreenState
                 if (e.listo)
                   OutlinedButton.icon(
                     icon: const Icon(Icons.assessment),
-                    label: const Text('Ver prereporte'),
+                    label: const Text('Ver prerreporte'),
                     onPressed: _verPrereporte,
                   ),
               ],

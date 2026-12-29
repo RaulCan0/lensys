@@ -504,18 +504,48 @@ Widget lineasPre({
 }
 
 /// Dona con su leyenda (por ejemplo, cobertura de categorías o checklist).
+/// Porcentajes enteros que siempre suman 100.
+List<int> porcentajes(List<int> valores) {
+  final total = valores.fold(0, (a, b) => a + b);
+  if (total == 0) return List.filled(valores.length, 0);
+  final exactos = [for (final v in valores) 100 * v / total];
+  final r = [for (final x in exactos) x.floor()];
+  final orden = List.generate(valores.length, (i) => i)..sort(
+    (a, b) => (exactos[b] - r[b]).compareTo(exactos[a] - r[a]),
+  );
+  final faltan = 100 - r.fold<int>(0, (a, b) => a + b);
+  for (final i in orden.take(faltan)) {
+    r[i]++;
+  }
+  return r;
+}
+
 Widget donaPre({
   required Map<String, int> datos,
   required Map<String, Color> colores,
   double alto = 160,
+
+  /// Texto al centro. Con él, los trozos muestran su porcentaje.
+  String? centro,
 }) {
+  final pct = porcentajes(datos.values.toList());
+  final pctDe = {for (final (i, k) in datos.keys.indexed) k: pct[i]};
   final total = datos.values.fold(0, (a, b) => a + b);
   return Row(
     children: [
       SizedBox(
         width: alto,
         height: alto,
-        child: PieChart(
+        child: Stack(
+          alignment: Alignment.center,
+          children: [
+            if (centro != null)
+              Text(
+                centro,
+                textAlign: TextAlign.center,
+                style: const TextStyle(fontSize: 12),
+              ),
+            PieChart(
           PieChartData(
             centerSpaceRadius: alto / 4,
             sectionsSpace: 2,
@@ -525,7 +555,13 @@ Widget donaPre({
                   PieChartSectionData(
                     value: e.value.toDouble(),
                     color: colores[e.key] ?? azulPre,
-                    title: '${e.value}',
+                    title:
+                        centro == null
+                            ? '${e.value}'
+                            // En un trozo muy delgado no cabe: va en la lista.
+                            : pctDe[e.key]! < 6
+                            ? ''
+                            : '${pctDe[e.key]}%',
                     radius: alto / 5,
                     titleStyle: const TextStyle(
                       fontSize: 11,
@@ -535,6 +571,8 @@ Widget donaPre({
                   ),
             ],
           ),
+        ),
+          ],
         ),
       ),
       const SizedBox(width: 12),
@@ -552,7 +590,7 @@ Widget donaPre({
                     Expanded(
                       child: Text(
                         '${e.key}: ${e.value}'
-                        '${total == 0 ? '' : ' (${(100 * e.value / total).round()}%)'}',
+                        '${total == 0 ? '' : ' (${pctDe[e.key]}%)'}',
                         style: const TextStyle(fontSize: 12),
                       ),
                     ),
@@ -576,7 +614,15 @@ class TablaPre extends StatelessWidget {
     this.anchos,
     this.colores,
     this.onToqueFila,
+    this.llenar = false,
+    this.maxLineas,
   });
+
+  /// Reparte el ancho disponible en proporción a [anchos].
+  final bool llenar;
+
+  /// Líneas visibles por celda; el resto se corta con "…".
+  final int? maxLineas;
 
   final List<String> encabezados;
   final List<List<String>> filas;
@@ -589,6 +635,17 @@ class TablaPre extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final w = anchos ?? List.filled(encabezados.length, 120.0);
+    if (!llenar) return _tabla(w);
+    final suma = w.fold(0.0, (a, b) => a + b);
+    return LayoutBuilder(
+      builder: (_, c) {
+        final escala = c.maxWidth > suma ? c.maxWidth / suma : 1.0;
+        return _tabla([for (final x in w) x * escala]);
+      },
+    );
+  }
+
+  Widget _tabla(List<double> w) {
     Widget celda(
       String t,
       double ancho, {
@@ -606,6 +663,8 @@ class TablaPre extends StatelessWidget {
       ),
       child: Text(
         t,
+        maxLines: maxLineas,
+        overflow: maxLineas == null ? null : TextOverflow.ellipsis,
         style: TextStyle(
           fontSize: 11,
           fontWeight: negrita ? FontWeight.bold : FontWeight.normal,

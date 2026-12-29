@@ -8,7 +8,15 @@ import 'package:lensys/evaluacion/data/sistemas_asociados_repository.dart';
 class SistemasScreen extends ConsumerStatefulWidget {
   final void Function(List<Map<String, dynamic>> sistemas) onSeleccionar;
 
-  const SistemasScreen({super.key, required this.onSeleccionar});
+  /// Sistemas ya elegidos: aparecen marcados, y así agregar uno no quita
+  /// los demás.
+  final List<String> iniciales;
+
+  const SistemasScreen({
+    super.key,
+    required this.onSeleccionar,
+    this.iniciales = const [],
+  });
 
   @override
   ConsumerState<SistemasScreen> createState() => _SistemasScreenState();
@@ -25,6 +33,9 @@ class _SistemasScreenState extends ConsumerState<SistemasScreen> {
   List<Map<String, dynamic>> sistemasFiltrados = [];
   Set<int> seleccionados = {};
   bool isLoading = true;
+
+  /// Elegidos que no están en el catálogo: se conservan al confirmar.
+  late List<String> _fueraDeCatalogo = widget.iniciales;
 
   @override
   void initState() {
@@ -66,6 +77,21 @@ class _SistemasScreenState extends ConsumerState<SistemasScreen> {
       setState(() {
         sistemas = lista;
         sistemasFiltrados = List.from(lista);
+        final elegidos = {
+          for (final n in widget.iniciales) normalizarParaComparar(n),
+        };
+        seleccionados = {
+          for (final s in lista)
+            if (elegidos.contains(normalizarParaComparar('${s['nombre']}')))
+              s['id'] as int,
+        };
+        final catalogo = {
+          for (final s in lista) normalizarParaComparar('${s['nombre']}'),
+        };
+        _fueraDeCatalogo = [
+          for (final n in widget.iniciales)
+            if (!catalogo.contains(normalizarParaComparar(n))) n,
+        ];
         isLoading = false;
       });
     } catch (e) {
@@ -95,6 +121,8 @@ class _SistemasScreenState extends ConsumerState<SistemasScreen> {
       if (!mounted) return;
       setState(() {
         sistemas.add(nuevo);
+        // Se agregó para usarlo en esta evaluación: queda marcado.
+        seleccionados.add(nuevo['id'] as int);
         sistemas.sort(
           (a, b) => a['nombre'].toString().compareTo(b['nombre'].toString()),
         );
@@ -221,8 +249,10 @@ class _SistemasScreenState extends ConsumerState<SistemasScreen> {
   }
 
   void _notificarSeleccion() {
-    final seleccionadosMap =
-        sistemas.where((s) => seleccionados.contains(s['id'])).toList();
+    final seleccionadosMap = [
+      ...sistemas.where((s) => seleccionados.contains(s['id'])),
+      for (final n in _fueraDeCatalogo) {'nombre': n},
+    ];
     widget.onSeleccionar(seleccionadosMap);
   }
 

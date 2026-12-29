@@ -1,0 +1,972 @@
+{
+  "edicion": {
+    "titulo": "Shingo Challenge Guidelines, v11.2026 (Shingo Model v16.0, mayo de 2026)",
+    "modificada": "4 de noviembre de 2026",
+    "paginas": 60,
+    "sha256": "08c16d0fd4eb66ea24651ed42005de0e3cc3d8944efc1284f12bf34f7835d478",
+    "uso": "La página 2 exige permiso previo por escrito de Utah State University para reproducir, almacenar o usar la guía con IA. Este resumen no sustituye al original."
+  },
+  "version_conocimiento": "shingo-v16.0-2026.1",
+  "indice": [
+    "dimensiones",
+    "resultados",
+    "escala_comportamientos",
+    "escala_resultados",
+    "proceso",
+    "por_confirmar"
+  ],
+  "dimensiones": [
+    {
+      "id": "D1",
+      "nombre": "Habilitadores culturales",
+      "puntos": 250,
+      "pesos_oficiales": {
+        "ejecutivos": 0.35,
+        "gerentes": 0.4,
+        "miembros": 0.25
+      },
+      "pag_pesos": 47,
+      "sistemas_clave": [
+        "Seguridad y salud",
+        "Trabajo estandarizado del líder",
+        "Desarrollo de personas",
+        "Reconocimiento",
+        "Reclutamiento e incorporación",
+        "Sociedad y medio ambiente"
+      ],
+      "pag_sistemas": 40,
+      "principios": [
+        {
+          "id": "P01",
+          "nombre": "Respetar a cada individuo",
+          "nombre_en": "Respect Every Individual",
+          "pag": 40,
+          "benchmarks": [
+            {
+              "id": 1,
+              "nombre": "Soporte",
+              "nombre_en": "Support",
+              "definicion": "La organización invierte en que cada persona crezca y desarrolle su potencial."
+            },
+            {
+              "id": 2,
+              "nombre": "Reconocimiento",
+              "nombre_en": "Recognize",
+              "definicion": "Se agradece y reconoce a tiempo el aporte de cada persona."
+            },
+            {
+              "id": 3,
+              "nombre": "Comunidad",
+              "nombre_en": "Community",
+              "definicion": "Lugar de trabajo física y emocionalmente seguro, y cuidado del entorno y del medio ambiente."
+            }
+          ],
+          "conductas_ideales": [
+            "se invierte en el crecimiento de todos",
+            "importa el desarrollo personal",
+            "se valoran opiniones y esfuerzo",
+            "reconocimiento frecuente y oportuno",
+            "recompensas justas",
+            "riesgos corregidos antes del accidente",
+            "trato digno entre todos",
+            "confianza para hablar con la gerencia",
+            "menos daño ambiental"
+          ]
+        },
+        {
+          "id": "P02",
+          "nombre": "Liderar con humildad",
+          "nombre_en": "Lead with Humility",
+          "pag": 40,
+          "benchmarks": [
+            {
+              "id": 4,
+              "nombre": "Liderazgo de Servidor",
+              "nombre_en": "Servant Leadership",
+              "definicion": "El líder pone primero las necesidades de su equipo y lo apoya para que tenga éxito."
+            },
+            {
+              "id": 5,
+              "nombre": "Valorar",
+              "nombre_en": "Courage",
+              "definicion": "Admitir errores y debilidades propias y aprender de los demás sin miedo."
+            },
+            {
+              "id": 6,
+              "nombre": "Empoderar",
+              "nombre_en": "Empower",
+              "definicion": "Delegar decisiones al nivel adecuado y confiar en quien hace el trabajo."
+            }
+          ],
+          "conductas_ideales": [
+            "los líderes apoyan a su gente",
+            "hay herramientas y apoyo para cumplir",
+            "se aprende unos de otros",
+            "la organización pide ideas para mejorar",
+            "los gerentes piden ideas a su gente",
+            "capacitación para decidir bien",
+            "confianza para decidir en el propio rol"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D2",
+      "nombre": "Mejora continua",
+      "puntos": 350,
+      "pesos_oficiales": {
+        "ejecutivos": 0.33,
+        "gerentes": 0.33,
+        "miembros": 0.34
+      },
+      "pag_pesos": 47,
+      "sistemas_clave": [
+        "Generación e implementación de ideas",
+        "Innovación",
+        "Automatización inteligente",
+        "Solución de problemas",
+        "Gestión visual"
+      ],
+      "pag_sistemas": 42,
+      "principios": [
+        {
+          "id": "P03",
+          "nombre": "Buscar la perfección",
+          "nombre_en": "Seek Perfection",
+          "pag": 41,
+          "benchmarks": [
+            {
+              "id": 7,
+              "nombre": "Mentalidad",
+              "nombre_en": "Mindset",
+              "definicion": "Cuestionar el 'siempre se ha hecho así' y seguir mejorando lo ya mejorado."
+            },
+            {
+              "id": 8,
+              "nombre": "Estructura",
+              "nombre_en": "Structure",
+              "definicion": "Mejorar con un método (PDCA, A3, Kaizen), no de forma improvisada."
+            }
+          ],
+          "conductas_ideales": [
+            "se mejora lo ya mejorado",
+            "el error enseña",
+            "se mejora antes de que haya un problema",
+            "se revisa el trabajo con regularidad",
+            "se mejora con método"
+          ]
+        },
+        {
+          "id": "P04",
+          "nombre": "Abrazar el pensamiento científico",
+          "nombre_en": "Embrace Scientific Thinking",
+          "pag": 41,
+          "benchmarks": [
+            {
+              "id": 9,
+              "nombre": "Reflexionar",
+              "nombre_en": "Reflect",
+              "definicion": "Decidir después de analizar a fondo el problema y aprender de lo ocurrido."
+            },
+            {
+              "id": 10,
+              "nombre": "Análisis",
+              "nombre_en": "Analyze",
+              "definicion": "Probar ideas y decidir con datos y hechos, no con opiniones."
+            },
+            {
+              "id": 11,
+              "nombre": "Colaborar",
+              "nombre_en": "Collaborate",
+              "definicion": "Pedir y usar las ideas de quienes están más cerca del trabajo."
+            }
+          ],
+          "conductas_ideales": [
+            "solución de problemas a diario",
+            "método paso a paso",
+            "se corrige la causa raíz",
+            "los datos confirman si una idea funciona",
+            "quien hace el trabajo participa en toda la mejora",
+            "se usa información interna y externa"
+          ]
+        },
+        {
+          "id": "P05",
+          "nombre": "Enfocarse en el proceso",
+          "nombre_en": "Focus on Process",
+          "pag": 41,
+          "benchmarks": [
+            {
+              "id": 12,
+              "nombre": "Comprender",
+              "nombre_en": "Understand",
+              "definicion": "Ir al gemba a observar el proceso real antes de opinar o decidir."
+            },
+            {
+              "id": 13,
+              "nombre": "Diseño",
+              "nombre_en": "Design",
+              "definicion": "Diseñar los procesos para que el desperdicio no ocurra o se haga visible."
+            },
+            {
+              "id": 14,
+              "nombre": "Atribución",
+              "nombre_en": "Attribution",
+              "definicion": "Ante un problema, revisar primero el proceso y el estándar, no culpar a la persona."
+            }
+          ],
+          "conductas_ideales": [
+            "datos y observación directa",
+            "lo anormal se nota",
+            "procesos que hacen visible el desperdicio",
+            "se estudia la variación",
+            "primero se revisa el proceso, no a la persona",
+            "se verifica si había estándar y si se siguió"
+          ]
+        },
+        {
+          "id": "P06",
+          "nombre": "Asegurar la calidad en la fuente",
+          "nombre_en": "Assure Quality at the Source",
+          "pag": 42,
+          "benchmarks": [
+            {
+              "id": 15,
+              "nombre": "A Prueba de Errores",
+              "nombre_en": "Mistake-proof",
+              "definicion": "Procesos que evitan el error o lo detectan y detienen al instante."
+            },
+            {
+              "id": 16,
+              "nombre": "Propiedad",
+              "nombre_en": "Ownership",
+              "definicion": "Cada persona se siente dueña de la calidad de su trabajo."
+            },
+            {
+              "id": 17,
+              "nombre": "Conectar",
+              "nombre_en": "Connect",
+              "definicion": "Cada persona entiende cómo su trabajo afecta al siguiente proceso."
+            }
+          ],
+          "conductas_ideales": [
+            "procesos que previenen errores",
+            "se detiene el proceso para hallar la causa",
+            "la calidad es trabajo de todos",
+            "apertura sobre los problemas",
+            "se sabe qué es buena calidad",
+            "se sabe cómo la calidad propia afecta a otros"
+          ]
+        },
+        {
+          "id": "P07",
+          "nombre": "Mejorar el flujo y jalón de valor",
+          "nombre_en": "Flow and Pull Value",
+          "pag": 42,
+          "benchmarks": [
+            {
+              "id": 18,
+              "nombre": "Ininterrumpido",
+              "nombre_en": "Uninterrupted",
+              "definicion": "El trabajo fluye sin esperas ni paros entre pasos."
+            },
+            {
+              "id": 19,
+              "nombre": "Demanda",
+              "nombre_en": "Demand",
+              "definicion": "Producir solo lo que el cliente pide, cuando lo pide."
+            },
+            {
+              "id": 20,
+              "nombre": "Eliminar",
+              "nombre_en": "Eliminate",
+              "definicion": "Buscar y quitar desperdicios como parte del trabajo diario."
+            }
+          ],
+          "conductas_ideales": [
+            "sistemas hechos para fluir",
+            "programación con menos desperdicio",
+            "materiales y recursos según la demanda",
+            "se mide el tiempo de entrega",
+            "se acorta la entrega quitando desperdicio",
+            "eliminar desperdicio es parte del día"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D3",
+      "nombre": "Alineación empresarial",
+      "puntos": 200,
+      "pesos_oficiales": {
+        "ejecutivos": 0.4,
+        "gerentes": 0.35,
+        "miembros": 0.25
+      },
+      "pag_pesos": 47,
+      "sistemas_clave": [
+        "Evaluación (auditorías)",
+        "Comunicación",
+        "Medición y reportes",
+        "Despliegue de la estrategia",
+        "Desarrollo de proveedores",
+        "Voz del cliente"
+      ],
+      "pag_sistemas": 43,
+      "principios": [
+        {
+          "id": "P08",
+          "nombre": "Pensar sistémicamente",
+          "nombre_en": "Think Systemically",
+          "pag": 43,
+          "benchmarks": [
+            {
+              "id": 21,
+              "nombre": "Optimizar",
+              "nombre_en": "Optimize",
+              "definicion": "Mejorar mi área sin perjudicar a otras; pensar en el sistema completo."
+            },
+            {
+              "id": 22,
+              "nombre": "Impacto",
+              "nombre_en": "Impact",
+              "definicion": "Saber cómo mi trabajo y mis cambios afectan a otras áreas."
+            }
+          ],
+          "conductas_ideales": [
+            "se conoce qué limita el ritmo del proceso",
+            "se considera el efecto en otras áreas",
+            "se documentan las interacciones",
+            "se sabe cómo las mejoras afectan al conjunto"
+          ]
+        },
+        {
+          "id": "P09",
+          "nombre": "Crear constancia de propósito",
+          "nombre_en": "Create Constancy of Purpose",
+          "pag": 43,
+          "benchmarks": [
+            {
+              "id": 23,
+              "nombre": "Alinear",
+              "nombre_en": "Align",
+              "definicion": "El propósito guía las decisiones y las metas de todos."
+            },
+            {
+              "id": 24,
+              "nombre": "Aclarar",
+              "nombre_en": "Clarify",
+              "definicion": "Todos entienden para qué existe la empresa y qué aporta a la sociedad."
+            },
+            {
+              "id": 25,
+              "nombre": "Comunicar",
+              "nombre_en": "Communicate",
+              "definicion": "El propósito y las metas se comunican y se notan en el día a día."
+            }
+          ],
+          "conductas_ideales": [
+            "el propósito guía las acciones",
+            "metas ligadas a las de la organización",
+            "constancia durante el cambio",
+            "se sabe qué representa la organización",
+            "los líderes comunican el propósito a todos",
+            "cada quien sabe cómo aporta",
+            "los líderes aclaran metas y problemas del día"
+          ]
+        },
+        {
+          "id": "P10",
+          "nombre": "Crear valor para el cliente",
+          "nombre_en": "Create Value for the Customer",
+          "pag": 43,
+          "benchmarks": [
+            {
+              "id": 26,
+              "nombre": "Relación",
+              "nombre_en": "Relate",
+              "definicion": "Mantener relación cercana con clientes para anticipar sus necesidades."
+            },
+            {
+              "id": 27,
+              "nombre": "Valor",
+              "nombre_en": "Value",
+              "definicion": "Saber qué valora realmente el cliente y compartirlo con toda la organización."
+            },
+            {
+              "id": 28,
+              "nombre": "Medida",
+              "nombre_en": "Measure",
+              "definicion": "Medir el avance contra los objetivos para saber dónde estamos."
+            }
+          ],
+          "conductas_ideales": [
+            "oportunidades de trato con clientes",
+            "se busca entender qué esperan",
+            "sistemas que aclaran lo que quiere el cliente",
+            "retroalimentación rápida",
+            "se conoce el desempeño mientras se trabaja",
+            "se mide lo que más le importa al cliente"
+          ]
+        }
+      ]
+    }
+  ],
+  "preguntas_por_sistema": {
+    "pag": 27,
+    "preguntas": [
+      "propósito y prioridades que apoya",
+      "dueño, participantes y dónde está desplegado",
+      "comportamientos que crea o refuerza",
+      "diseño: estándares, rutinas y ciclos de retroalimentación",
+      "KPI y KBI que muestran si logra lo que busca",
+      "cómo aprende y mejora",
+      "evidencia de su maduración en el tiempo"
+    ]
+  },
+  "resultados": {
+    "puntos": 200,
+    "peso_por_categoria": 0.2,
+    "pag_pesos": 47,
+    "pag_medidas": 44,
+    "categorias": {
+      "Seguridad, ambiente y moral": {
+        "recomendadas": "ideas por colaborador y su implementación, casi accidentes, encuesta de confianza, rotación",
+        "apoyo": "accidentes registrables, residuos, reciclaje, emisiones, energía, uso de talento de alto potencial, sucesión"
+      },
+      "Finanzas, costo y productividad": {
+        "recomendadas": "productividad del efectivo (flujo de caja), márgenes por flujo de valor, vueltas de inventario",
+        "apoyo": "costo y horas por unidad, productividad laboral, de activos y de energía, estructura de costos, uso de recursos, ROI, ingreso por hora, mantenimiento preventivo"
+      },
+      "Entrega": {
+        "recomendadas": "entregas completas y a tiempo a la fecha pedida, tiempo total de entrega, tiempo de ciclo del proceso",
+        "apoyo": "tiempo de proveedor, fletes urgentes, embarques perdidos, pedidos atrasados, disponibilidad, respuesta en garantía"
+      },
+      "Calidad": {
+        "recomendadas": "calidad al cliente (entregas sin defecto), rendimiento a la primera o retrabajo",
+        "apoyo": "calidad interna, scrap, costo de la calidad, variación del proceso, devoluciones, calidad de proveedores, garantías"
+      },
+      "Satisfacción del cliente": {
+        "recomendadas": "participación de mercado, encuestas a clientes",
+        "apoyo": "éxito de productos nuevos, contratos nuevos, retención, NPS, participación en programas, intención de compra"
+      }
+    }
+  },
+  "escala_comportamientos": {
+    "pag": 45,
+    "lentes": {
+      "Frecuencia": {
+        "1 (0-20%)": "infrecuente, raro",
+        "2 (21-40%)": "por evento, irregular",
+        "3 (41-60%)": "frecuente, común",
+        "4 (61-80%)": "consistente, predominante",
+        "5 (81-100%)": "constante, uniforme"
+      },
+      "Duración": {
+        "1 (0-20%)": "iniciado, sin desarrollar",
+        "2 (21-40%)": "experimental, formativo",
+        "3 (41-60%)": "repetible, predecible",
+        "4 (61-80%)": "establecido, estable",
+        "5 (81-100%)": "arraigado en la cultura, maduro"
+      },
+      "Intensidad": {
+        "1 (0-20%)": "apático, indiferente",
+        "2 (21-40%)": "aparente, compromiso individual",
+        "3 (41-60%)": "moderado, compromiso local",
+        "4 (61-80%)": "persistente, compromiso amplio",
+        "5 (81-100%)": "tenaz, compromiso total"
+      },
+      "Alcance": {
+        "1 (0-20%)": "aislado, solución puntual",
+        "2 (21-40%)": "en silos, flujo de valor interno",
+        "3 (41-60%)": "sobre todo operaciones, flujo funcional",
+        "4 (61-80%)": "varios procesos de negocio, flujo integrado",
+        "5 (81-100%)": "toda la empresa, flujo extendido"
+      },
+      "Rol": {
+        "1 (0-20%)": "líderes apagando incendios; gerentes a resultados a toda costa; miembros solo hacen su trabajo",
+        "2 (21-40%)": "líderes enterados pero no involucrados; gerentes delegan en especialistas; miembros invitados a veces",
+        "3 (41-60%)": "líderes dan dirección y apoyan; gerentes desarrollan sistemas; miembros capacitados y en proyectos",
+        "4 (61-80%)": "líderes participan y alinean principios y sistemas; gerentes diseñan sistemas para impulsar conductas; miembros mejoran a diario su área",
+        "5 (81-100%)": "líderes arraigan los principios y los revisan; gerentes mejoran sistemas para acercar conductas a los principios; miembros entienden el porqué y lideran mejoras"
+      }
+    }
+  },
+  "escala_resultados": {
+    "pag": 46,
+    "nota": "La guía deja vacíos los niveles 2 y 4.",
+    "lentes": {
+      "Estabilidad": {
+        "1 (0-20%)": "poca o nula evidencia de estabilidad y predictibilidad; se empieza a implementar",
+        "2 (21-40%)": null,
+        "3 (41-60%)": "ha empezado a estabilizarse y a ser predecible; madurez en construcción; todos los niveles se sienten cómodos con las medidas",
+        "4 (61-80%)": null,
+        "5 (81-100%)": "estable, predecible, de largo plazo y maduro"
+      },
+      "Tendencia y nivel": {
+        "1 (0-20%)": "nivel bajo y tendencia pobre; poca o nula evidencia de metas y de comparación externa",
+        "2 (21-40%)": null,
+        "3 (41-60%)": "mejora moderada del nivel; comparación contra la industria; tendencias de positivas a planas con algunos retrocesos",
+        "4 (61-80%)": null,
+        "5 (81-100%)": "nivel de clase mundial; la comparación eleva siempre la vara y es por proceso, no por industria; tendencia positiva con muy pocas anomalías y sobre lo esperado"
+      },
+      "Alineación": {
+        "1 (0-20%)": "medidas aisladas y de uso inconsistente; poca alineación; silos fuertes",
+        "2 (21-40%)": null,
+        "3 (41-60%)": "medidas alineadas en operaciones y en algunas otras áreas; los silos empiezan a caer; se trabaja hacia toda la empresa",
+        "4 (61-80%)": null,
+        "5 (81-100%)": "todas las medidas se alinean con las metas corporativas hasta el nivel más bajo; flujo de valor extendido; sin silos"
+      },
+      "Mejora": {
+        "1 (0-20%)": "poca o nula retroalimentación sistemática; es esporádica; poca evidencia de metas (algo en operaciones)",
+        "2 (21-40%)": null,
+        "3 (41-60%)": "retroalimentación regular en algunas áreas; muchas áreas fuera de operaciones tienen proceso para fijar metas",
+        "4 (61-80%)": null,
+        "5 (81-100%)": "retroalimentación rutinaria a quien corresponde y en todas las áreas; casi todas tienen metas realistas y retadoras"
+      }
+    }
+  },
+  "proceso": {
+    "Reconocimientos": [
+      {
+        "tema": "Niveles",
+        "dato": "Hay tres: Shingo Bronze, Shingo Silver y Shingo Prize. No todas las organizaciones que participan obtienen uno; todas reciben un informe de retroalimentación.",
+        "pag": "8"
+      },
+      {
+        "tema": "Bronze",
+        "dato": "Etapa de desarrollo: las herramientas son el motor principal, se empieza a entender la conducta según los principios, se busca estabilizar conductas y resultados, y los sistemas suelen ser informales e incompletos.",
+        "pag": "9"
+      },
+      {
+        "tema": "Silver",
+        "dato": "Avance significativo: muchos sistemas ya son formales y se entienden sus conexiones, el esfuerzo sigue un propósito claro, la mejora es parte del trabajo diario y los resultados siguen mejorando.",
+        "pag": "10"
+      },
+      {
+        "tema": "Prize",
+        "dato": "Etapa madura: sistemas clave robustos, conectados y formales, con KPI y KBI documentados; conductas alineadas a los principios en todos los roles; resultados cercanos a lo ideal.",
+        "pag": "11"
+      },
+      {
+        "tema": "Quién decide",
+        "dato": "El equipo examinador recomienda el nivel y envía su decisión al Shingo Institute. La guía no publica puntos mínimos por nivel.",
+        "pag": "13, 47"
+      },
+      {
+        "tema": "Vigencia",
+        "dato": "El reconocimiento no vence, pero debe decir qué parte de la organización lo obtuvo y en qué año. El Instituto lo difunde 5 años.",
+        "pag": "50, 56"
+      },
+      {
+        "tema": "Confidencialidad del anuncio",
+        "dato": "No se anuncia nada, dentro ni fuera, antes del anuncio oficial del Instituto.",
+        "pag": "50"
+      }
+    ],
+    "Etapas y tiempos (aproximados)": [
+      {
+        "tema": "1. Reunión inicial",
+        "dato": "Con el equipo de evaluación del Instituto, para confirmar que la organización está lista.",
+        "pag": "12"
+      },
+      {
+        "tema": "2. Solicitud",
+        "dato": "En línea, con perfil de la empresa, resultados y organigrama. La revisión de elegibilidad tarda unas 2 semanas. Se reciben solicitudes todo el año.",
+        "pag": "12, 21"
+      },
+      {
+        "tema": "3. Encuesta Shingo Insight",
+        "dato": "Obligatoria; el proceso toma unas 6 semanas.",
+        "pag": "12, 31"
+      },
+      {
+        "tema": "4. Paquete de logros",
+        "dato": "Se completa con el Informe de Transformación Cultural, máximo un año después de la solicitud.",
+        "pag": "12, 19, 21"
+      },
+      {
+        "tema": "5. Evaluación del paquete (APA)",
+        "dato": "Unos 45 días en total. El periodo de 30 días empieza cuando todos los examinadores tienen el material; el aviso llega unas 2 semanas después de concluir.",
+        "pag": "12, 34-35"
+      },
+      {
+        "tema": "6. Revisión virtual con líderes",
+        "dato": "Unas 3 semanas después de iniciar la APA; máximo 2 horas. Trata de sistemas clave, conductas y resultados.",
+        "pag": "12, 35"
+      },
+      {
+        "tema": "7. Visita en sitio (SVA)",
+        "dato": "Solo si califica; calificar garantiza al menos Bronze. Dura 3 o 4 días seguidos.",
+        "pag": "12-13, 35-36"
+      },
+      {
+        "tema": "8. Aviso del nivel",
+        "dato": "Unos 30 días después de la visita.",
+        "pag": "13, 50"
+      },
+      {
+        "tema": "9. Difusión y gala",
+        "dato": "Material de difusión, por lo menos 6 semanas antes del Shingo Connect donde se quiera el reconocimiento; la entrega formal es en la gala.",
+        "pag": "13, 50-51"
+      }
+    ],
+    "Elegibilidad": [
+      {
+        "tema": "Industria",
+        "dato": "Se aceptan servicios, manufactura, salud, minería, petróleo y gas, sector público y otras. Algunas actividades pueden ser conflicto de interés: se consulta con el Instituto.",
+        "pag": "16"
+      },
+      {
+        "tema": "Propiedad",
+        "dato": "Un mismo dueño para toda la entidad; si no, cada una solicita por separado.",
+        "pag": "16"
+      },
+      {
+        "tema": "Tiempo de transformación",
+        "dato": "Al menos 3 años en el camino de transformación, con 3 años completos de datos.",
+        "pag": "16"
+      },
+      {
+        "tema": "Situación legal",
+        "dato": "Sin investigaciones por mala conducta, de gobierno o de privados.",
+        "pag": "16"
+      },
+      {
+        "tema": "Situación financiera",
+        "dato": "Sin quiebra en curso ni en consideración.",
+        "pag": "16"
+      },
+      {
+        "tema": "Estabilidad",
+        "dato": "Sin reestructuras importantes en curso o planeadas.",
+        "pag": "16"
+      },
+      {
+        "tema": "Sociedad y ambiente",
+        "dato": "No causar daño; si es inevitable, tener una estrategia completa para mitigarlo, repararlo o eliminarlo.",
+        "pag": "16"
+      },
+      {
+        "tema": "Métricas propias",
+        "dato": "Los datos deben ser de la entidad que solicita; los corporativos o de división no bastan.",
+        "pag": "16"
+      },
+      {
+        "tema": "Efecto financiero",
+        "dato": "Debe demostrar que la excelencia mejora sus resultados financieros.",
+        "pag": "16"
+      },
+      {
+        "tema": "Evaluable",
+        "dato": "Las entidades muy grandes o complejas pueden tener que dividirse.",
+        "pag": "16-17"
+      },
+      {
+        "tema": "Acceso",
+        "dato": "Dar a los examinadores acceso abierto a personas de todos los niveles.",
+        "pag": "17"
+      },
+      {
+        "tema": "Encuesta",
+        "dato": "Aceptar participar en Shingo Insight.",
+        "pag": "17"
+      }
+    ],
+    "Alcance de la entidad": [
+      {
+        "tema": "Tamaño",
+        "dato": "Grande: más de 250 personas. Pequeña: 250 o menos, contando liderazgo, operación y soporte. Los criterios son iguales para ambas.",
+        "pag": "17"
+      },
+      {
+        "tema": "Áreas de soporte",
+        "dato": "Se evalúa la entidad completa, incluidas las funciones de soporte.",
+        "pag": "17"
+      },
+      {
+        "tema": "Contratistas",
+        "dato": "Se incluyen si participan en los sistemas clave o en la mejora: identificarlos, describir cómo se integran y dar acceso a ellos en la visita.",
+        "pag": "17"
+      },
+      {
+        "tema": "Identificador único",
+        "dato": "Nombre que distingue a la entidad de otras sedes, por ejemplo con ciudad o país.",
+        "pag": "21, 55"
+      }
+    ],
+    "Cuotas (USD)": [
+      {
+        "tema": "APA",
+        "dato": "Pequeña: 4,500. Grande: 8,500. Gobierno de EE. UU. o educación: 4,500. Se factura al terminar Shingo Insight, o al confirmar la elegibilidad si ya hay un informe vigente.",
+        "pag": "18"
+      },
+      {
+        "tema": "SVA",
+        "dato": "Pequeña: 4,500 más viajes. Grande: 8,500 más viajes. Gobierno de EE. UU. o educación: 4,500 más viajes. Se factura unos 30 días después de la visita.",
+        "pag": "18"
+      },
+      {
+        "tema": "Pago",
+        "dato": "Al recibir la factura. Los gastos extra de viaje exigidos por la empresa o el país los paga la organización.",
+        "pag": "18"
+      }
+    ],
+    "Paquete de logros": [
+      {
+        "tema": "Contenido",
+        "dato": "Seis partes: solicitud en línea, perfil de la empresa, resultados, organigrama, informe Shingo Insight e Informe de Transformación Cultural.",
+        "pag": "20"
+      },
+      {
+        "tema": "Regla general",
+        "dato": "Todo debe ser de la entidad que participa. Si depende demasiado de información corporativa, lo devuelven.",
+        "pag": "20"
+      },
+      {
+        "tema": "Perfil de la empresa",
+        "dato": "Máximo 2 páginas: productos o servicios, camino de transformación y logros en las cinco categorías. Sin información confidencial, porque se publica si hay reconocimiento.",
+        "pag": "22"
+      },
+      {
+        "tema": "Resultados: contenido",
+        "dato": "Mínimo 3 años de datos de la entidad, en este orden: seguridad/ambiente/moral, finanzas/costo/productividad, entrega, calidad y satisfacción del cliente. Deben ligarse a mejoras concretas y mostrar causa y efecto entre conductas y resultados.",
+        "pag": "22-23"
+      },
+      {
+        "tema": "Resultados: presentación",
+        "dato": "Datos semanales o mensuales (trimestrales si hace falta), con título, meta, referencia, dirección de la mejora y leyenda. Se explican las desviaciones importantes.",
+        "pag": "23"
+      },
+      {
+        "tema": "Organigrama",
+        "dato": "Estructura, roles y reportes claros. Se recomienda el número de personas por líder y gerente; las fotos son opcionales.",
+        "pag": "24"
+      },
+      {
+        "tema": "Revisión de elegibilidad",
+        "dato": "Revisa que el material esté completo y alineado; no es la APA. Se puede corregir y reenviar sin costo durante un año.",
+        "pag": "24"
+      },
+      {
+        "tema": "Idioma",
+        "dato": "El informe y sus gráficas van en inglés. Las fotos de letreros no se traducen, salvo que no se entiendan.",
+        "pag": "26, 56"
+      },
+      {
+        "tema": "Confidencialidad",
+        "dato": "Evitar datos confidenciales. Los examinadores firman un acuerdo; se puede pedir otro, solo a nombre de cada examinador y sin incluir al Instituto ni a la universidad.",
+        "pag": "28"
+      }
+    ],
+    "Informe de Transformación Cultural": [
+      {
+        "tema": "Formato",
+        "dato": "PDF, inglés, máximo 50 páginas, 8.5 × 11 pulgadas, letra con serifa de 11 puntos, espacio sencillo e imágenes legibles.",
+        "pag": "26"
+      },
+      {
+        "tema": "a. Historia",
+        "dato": "Origen, cómo se conocieron los principios, evolución de la cultura, visión, conductas ideales deseadas y rumbo estratégico.",
+        "pag": "26"
+      },
+      {
+        "tema": "b. Propósito y alineación",
+        "dato": "Para qué existe la organización, cómo se alinean sistemas y acciones, cómo conectan los líderes a la gente con el propósito y cómo influye en las decisiones.",
+        "pag": "27"
+      },
+      {
+        "tema": "c. Revisión de Shingo Insight",
+        "dato": "Fortalezas, oportunidades y acciones para responder a la encuesta.",
+        "pag": "27"
+      },
+      {
+        "tema": "d. Sistemas y conductas",
+        "dato": "Describir el sistema de gestión y cada categoría de sistema clave: propósito, dueño y despliegue, conductas deseadas, diseño, KPI y KBI, aprendizaje y mejora, y maduración. Máximo 1 página por sistema, por dimensión y en orden alfabético.",
+        "pag": "27"
+      },
+      {
+        "tema": "Cuándo entregarlo",
+        "dato": "Después de revisar y atender los resultados de Shingo Insight.",
+        "pag": "31-32"
+      }
+    ],
+    "Encuesta Shingo Insight": [
+      {
+        "tema": "Qué es",
+        "dato": "Encuesta en línea, anónima y obligatoria sobre conductas y cultura según el Modelo Shingo.",
+        "pag": "25, 30"
+      },
+      {
+        "tema": "Formato",
+        "dato": "Unas 65 afirmaciones y 15 minutos; disponible en muchos idiomas y dispositivos.",
+        "pag": "31"
+      },
+      {
+        "tema": "Muestra",
+        "dato": "Se calcula por líderes, gerentes y miembros para un nivel de confianza de 95%, con participación de todas las áreas.",
+        "pag": "31"
+      },
+      {
+        "tema": "Vigencia",
+        "dato": "Sirve si se hizo dentro del año anterior; el informe se considera vigente 12 meses.",
+        "pag": "18, 30-31"
+      },
+      {
+        "tema": "Resultados",
+        "dato": "El informe tarda unas 2 semanas y se revisa en una reunión.",
+        "pag": "31"
+      },
+      {
+        "tema": "Cómo leerla",
+        "dato": "Buscar patrones, comparar roles, atender muchos \"no sé\" o \"no aplica\", leer los comentarios y contrastar con otras fuentes.",
+        "pag": "32"
+      },
+      {
+        "tema": "Repetición",
+        "dato": "Una aplicación gratuita al año durante 5 años.",
+        "pag": "32"
+      }
+    ],
+    "Examinadores y visita en sitio": [
+      {
+        "tema": "Conflicto de interés",
+        "dato": "La organización revisa la lista de posibles examinadores. No participan proveedores, competidores, clientes ni exempleados.",
+        "pag": "34"
+      },
+      {
+        "tema": "Fechas",
+        "dato": "Proponer 3 fechas en semanas distintas, por lo general entre 45 y 60 días después del aviso.",
+        "pag": "36"
+      },
+      {
+        "tema": "Logística",
+        "dato": "El Instituto reserva los vuelos. La organización paga el hotel y, fuera de EE. UU., organiza el transporte terrestre.",
+        "pag": "37"
+      },
+      {
+        "tema": "Qué hacen",
+        "dato": "Observan procesos y hablan con líderes, gerentes y miembros con preguntas abiertas y observación directa.",
+        "pag": "37"
+      },
+      {
+        "tema": "Qué evalúan",
+        "dato": "Conductas y resultados que producen los sistemas, no solo las herramientas. En conductas: frecuencia, intensidad, duración, alcance y rol. En resultados: estabilidad, tendencia/nivel, alineación y mejora.",
+        "pag": "37"
+      },
+      {
+        "tema": "Intérpretes",
+        "dato": "Uno externo por cada examinador que no hable el idioma, en la revisión virtual y en toda la visita. No pueden ser empleados.",
+        "pag": "35, 54, 56"
+      }
+    ],
+    "Cómo se evalúa y califica": [
+      {
+        "tema": "No es lista de verificación",
+        "dato": "Los criterios son ejemplos. Una organización puede no tenerlos todos o mostrar conductas y sistemas que no aparecen.",
+        "pag": "38"
+      },
+      {
+        "tema": "Consenso",
+        "dato": "Los examinadores acuerdan el nivel comparando lo observado con las conductas ideales y los cinco lentes.",
+        "pag": "47"
+      },
+      {
+        "tema": "Tope del rango",
+        "dato": "Lo que cumple los descriptores de un nivel puntúa en el tope de su rango.",
+        "pag": "45-46"
+      },
+      {
+        "tema": "Preguntas por lente",
+        "dato": "Frecuencia: qué tan seguido se ve. Duración: si es nueva o lleva años. Intensidad: qué tan arraigada e importante es. Alcance: cuántas personas y áreas la muestran. Rol: quién la muestra y cómo.",
+        "pag": "47"
+      },
+      {
+        "tema": "Informe de retroalimentación",
+        "dato": "Describe las brechas frente a lo ideal; llega unos 30 días después de la visita.",
+        "pag": "48"
+      },
+      {
+        "tema": "Puntaje entregado",
+        "dato": "Se entrega un rango dentro del nivel (por ejemplo, nivel 3 alto). No se dan puntajes exactos.",
+        "pag": "48"
+      }
+    ],
+    "Volver a participar y addendum": [
+      {
+        "tema": "Quién puede",
+        "dato": "Quien no obtuvo reconocimiento, tras un año como mínimo; o quien tiene Bronze o Silver y quiere mostrar mejoras.",
+        "pag": "53"
+      },
+      {
+        "tema": "Espera recomendada",
+        "dato": "2 años entre participaciones.",
+        "pag": "35, 53"
+      },
+      {
+        "tema": "Qué se entrega",
+        "dato": "Solicitud marcada como nueva participación, resultados nuevos e informe actualizado.",
+        "pag": "53-54"
+      },
+      {
+        "tema": "Addendum",
+        "dato": "Solo después de una APA sin visita y con el informe recibido. Máximo 20 páginas en PDF, dentro del año del paquete original, con lo omitido o mal explicado. No garantiza la visita.",
+        "pag": "54"
+      }
+    ],
+    "Preparación y responsabilidades": [
+      {
+        "tema": "Talleres",
+        "dato": "Hay seis: Discover Excellence, Systems Design, Cultural Enablers, Continuous Improvement, Enterprise Alignment y Build Excellence. Los imparten afiliados con licencia; se recomiendan al menos los dos primeros.",
+        "pag": "15"
+      },
+      {
+        "tema": "Afiliados",
+        "dato": "Un afiliado con licencia puede ayudar a valorar la madurez antes de solicitar.",
+        "pag": "16"
+      },
+      {
+        "tema": "Material complementario",
+        "dato": "El Shingo Model Booklet define cada principio y da ejemplos de conductas.",
+        "pag": "28"
+      },
+      {
+        "tema": "Después del reconocimiento",
+        "dato": "Recibir visitas, organizar talleres, enviar un video de 3 a 5 minutos de un sistema ejemplar, promover examinadores y participar en redes con aprobación.",
+        "pag": "51"
+      },
+      {
+        "tema": "Beneficios reportados",
+        "dato": "La guía reúne resultados de participantes en las cinco categorías. Son casos de otras empresas: no sirven como meta ni como promesa.",
+        "pag": "4-5"
+      },
+      {
+        "tema": "Contacto",
+        "dato": "Los datos del equipo de evaluación y de Shingo Insight están en la guía.",
+        "pag": "57"
+      }
+    ]
+  },
+  "por_confirmar": [
+    {
+      "tema": "Entidad de exactamente 250 personas",
+      "dato": "La definición la trata como pequeña, pero la tabla de cuotas dice \"menos de 250\" y \"más de 250\".",
+      "pag": "17-18"
+    },
+    {
+      "tema": "Plazo de la visita",
+      "dato": "El resumen dice de 45 a 120 días después del aviso; el detalle dice de 45 a 60, ampliable.",
+      "pag": "12, 36"
+    },
+    {
+      "tema": "Puntos por nivel de reconocimiento",
+      "dato": "La guía no da puntos mínimos para Bronze, Silver ni Prize.",
+      "pag": "8-11, 47-48"
+    },
+    {
+      "tema": "Niveles 2 y 4 de resultados",
+      "dato": "La escala los deja sin descriptores.",
+      "pag": "46"
+    }
+  ]
+}

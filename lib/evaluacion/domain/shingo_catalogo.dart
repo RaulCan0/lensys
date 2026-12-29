@@ -1,4 +1,5 @@
 import 'package:lensys/evaluacion/domain/nivel.dart';
+import 'package:lensys/evaluacion/domain/texto.dart';
 
 /// Tabla de calificaciones en memoria/cache:
 /// 'Dimensión N' -> id (evaluación/asociado) -> filas.
@@ -226,7 +227,7 @@ class ShingoCatalogo {
     "Conectar": "Sistemas de Mejora",
     "Ininterrumpido": "Planificación y Programación, Sistemas de Mejora",
     "Demanda": "Planificación y Programación",
-    "Eliminar": "Voz de cliente, Sistemas de Mejora",
+    "Eliminar": "Voz del Cliente, Sistemas de Mejora",
     "Optimizar": "Sistemas de Mejora, Despliegue de Estrategia",
     "Impacto": "Sistemas de Mejora",
     "Alinear": "Despliegue de Estrategia",
@@ -235,8 +236,18 @@ class ShingoCatalogo {
     "Relación": "Voz del Cliente",
     "Valor": "Voz del Cliente",
     "Medida":
-        "Despliegue de Estrategia, Medición, Voz del Cliente, Recompensas, Reconocimientos",
+        "Despliegue de Estrategia, Medición, Voz del Cliente, Recompensas, Reconocimiento",
   };
+
+  /// Sistemas que le corresponden a un comportamiento (vacío si no está en
+  /// el modelo estándar, p. ej. en una evaluación personalizada).
+  static List<String> sistemasDe(String comportamiento) {
+    final clave = normalizarParaComparar(comportamiento);
+    for (final e in sistemasRecomendadosPorComportamiento.entries) {
+      if (normalizarParaComparar(e.key) == clave) return parseSistemas(e.value);
+    }
+    return const [];
+  }
 
   /// Categorías por defecto de la evaluación de resultados (hojas Shingo).
   static const List<String> categoriasResultados = [

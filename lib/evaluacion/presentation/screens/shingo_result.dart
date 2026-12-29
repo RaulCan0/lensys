@@ -35,8 +35,46 @@ class _ShingoCategoriasState extends ConsumerState<ShingoCategorias> {
   }
 
   Future<void> _init() async {
-    await _shingo.cargar();
+    final empresa = widget.empresa;
+    if (empresa == null) {
+      await _shingo.cargar();
+    } else {
+      await _shingo.abrirEmpresa(empresa.id);
+      if (await _shingo.hayHojasSinEmpresa() && mounted) {
+        await _preguntarHojasSinEmpresa(empresa);
+      }
+    }
     if (mounted) setState(() {});
+  }
+
+  /// Las versiones anteriores guardaban las hojas sin anotar la empresa. Solo
+  /// el consultor sabe de cuál son.
+  Future<void> _preguntarHojasSinEmpresa(Empresa empresa) async {
+    final si = await showDialog<bool>(
+      context: context,
+      builder:
+          (ctx) => AlertDialog(
+            title: const Text('Resultados guardados sin empresa'),
+            content: Text(
+              'Este dispositivo tiene una evaluación de resultados guardada '
+              'antes de que se separara por empresa. ¿Es de '
+              '${empresa.nombre}?\n\nSi eliges No, se conserva para asignarla '
+              'a la empresa correcta.',
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(ctx, false),
+                child: const Text('No'),
+              ),
+              ElevatedButton(
+                onPressed: () => Navigator.pop(ctx, true),
+                child: Text('Sí, es de ${empresa.nombre}'),
+              ),
+            ],
+          ),
+    );
+    if (si == null) return;
+    await _shingo.resolverHojasSinEmpresa(sonDeEstaEmpresa: si);
   }
 
   void abrirHoja(String categoria, {String? subcategoria}) async {

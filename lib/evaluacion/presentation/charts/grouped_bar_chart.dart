@@ -16,10 +16,21 @@ class GroupedBarChart extends StatelessWidget {
     required this.minY,
     required this.maxY,
     this.isDetail = false,
+    this.onToque,
+    this.seleccionado,
   });
+
+  /// Al tocar un elemento (o su nombre) avisa cuál, para filtrar.
+  final ValueChanged<String>? onToque;
+
+  /// Elemento elegido: los demás se ven atenuados.
+  final String? seleccionado;
 
   /// Comportamientos del eje X, en orden (los del modelo de la empresa).
   final List<String> labels;
+
+  Color _tono(Color c, int i) =>
+      seleccionado == null || seleccionado == labels[i] ? c : c.withAlpha(70);
 
   String _wrapLabel(String label) {
     if (label.contains(' ')) {
@@ -93,19 +104,19 @@ class GroupedBarChart extends StatelessWidget {
                             barRods: [
                               BarChartRodData(
                                 toY: valores[0],
-                                color: Colors.orange,
+                                color: _tono(Colors.orange, i),
                                 width: barWidth,
                                 borderRadius: BorderRadius.zero,
                               ),
                               BarChartRodData(
                                 toY: valores[1],
-                                color: Colors.green,
+                                color: _tono(Colors.green, i),
                                 width: barWidth,
                                 borderRadius: BorderRadius.zero,
                               ),
                               BarChartRodData(
                                 toY: valores[2],
-                                color: Colors.blue,
+                                color: _tono(Colors.blue, i),
                                 width: barWidth,
                                 borderRadius: BorderRadius.zero,
                               ),
@@ -132,12 +143,24 @@ class GroupedBarChart extends StatelessWidget {
                                   meta: meta,
                                   child: SizedBox(
                                     width: labelBoxWidths[index],
-                                    child: Text(
-                                      label,
-                                      textAlign: TextAlign.center,
-                                      softWrap: true,
-                                      overflow: TextOverflow.visible,
-                                      style: const TextStyle(fontSize: 12),
+                                    child: InkWell(
+                                      onTap:
+                                          onToque == null
+                                              ? null
+                                              : () => onToque!(labels[index]),
+                                      child: Text(
+                                        label,
+                                        textAlign: TextAlign.center,
+                                        softWrap: true,
+                                        overflow: TextOverflow.visible,
+                                        style: TextStyle(
+                                          fontSize: 12,
+                                          fontWeight:
+                                              seleccionado == labels[index]
+                                                  ? FontWeight.bold
+                                                  : null,
+                                        ),
+                                      ),
                                     ),
                                   ),
                                 );
@@ -189,6 +212,12 @@ class GroupedBarChart extends StatelessWidget {
                         ),
                         barTouchData: BarTouchData(
                           enabled: true,
+                          touchCallback: (evento, r) {
+                            final i = r?.spot?.touchedBarGroupIndex;
+                            if (evento is FlTapUpEvent && i != null) {
+                              onToque?.call(labels[i]);
+                            }
+                          },
                           touchTooltipData: BarTouchTooltipData(
                             fitInsideHorizontally: true,
                             fitInsideVertically: true,

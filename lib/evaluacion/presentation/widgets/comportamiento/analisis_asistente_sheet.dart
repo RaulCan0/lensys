@@ -4,6 +4,7 @@ import 'package:lensys/evaluacion/application/repositorios.dart';
 import 'package:lensys/evaluacion/application/tabla_datos.dart';
 import 'package:lensys/evaluacion/data/asistente_repository.dart';
 import 'package:lensys/evaluacion/data/conexion.dart';
+import 'package:lensys/evaluacion/presentation/widgets/comportamiento/boton_detalle.dart';
 
 const _azul = Color(0xFF003056);
 
@@ -90,6 +91,9 @@ class _AnalisisAsistenteSheetState
   AnalisisAsistente? _analisis;
   String? _error;
 
+  /// Prioridades cuyo detalle pidió ver el evaluador.
+  final _abiertas = <int>{};
+
   @override
   void initState() {
     super.initState();
@@ -100,6 +104,7 @@ class _AnalisisAsistenteSheetState
     setState(() {
       _analisis = null;
       _error = null;
+      _abiertas.clear();
     });
     try {
       final a = await ref
@@ -269,13 +274,19 @@ class _AnalisisAsistenteSheetState
               const SizedBox(height: 6),
               Text('Dónde: ${p.donde}'),
             ],
-            const SizedBox(height: 4),
-            Text('Por qué: ${p.razon}'),
             if (p.queHacer.isNotEmpty) ...[
               const SizedBox(height: 4),
-              Text('Qué preguntar u observar: ${p.queHacer}'),
+              Text(p.queHacer),
             ],
-            if (p.referencia.isNotEmpty) ...[
+            BotonDetalle(
+              abierto: _abiertas.contains(n),
+              onCambio:
+                  (v) => setState(
+                    () => v ? _abiertas.add(n) : _abiertas.remove(n),
+                  ),
+            ),
+            if (_abiertas.contains(n)) Text('Por qué: ${p.razon}'),
+            if (_abiertas.contains(n) && p.referencia.isNotEmpty) ...[
               const SizedBox(height: 4),
               Text(
                 'Referencia: ${p.referencia}',

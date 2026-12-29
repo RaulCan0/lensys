@@ -66,6 +66,11 @@ class _DimensionesScreenState extends ConsumerState<DimensionesScreen> {
           .sincronizarEmpresa(widget.empresa.id)
           .catchError((Object e) => debugPrint('Sin sincronizar: $e'));
       ref.read(evaluacionAutoSyncProvider).iniciarEscucha(widget.empresa.id);
+      // Hojas de resultados de ESTA empresa (las usa el score final).
+      ref
+          .read(shingoProvider.notifier)
+          .abrirEmpresa(widget.empresa.id)
+          .ignore();
       // Deja descargados los asociados para poder evaluar sin conexión.
       ref
           .read(asociadoRepositoryProvider)
@@ -163,16 +168,8 @@ class _DimensionesScreenState extends ConsumerState<DimensionesScreen> {
       // Reiniciar tablas en memoria y persistir estado vacío
       await tablaDatos.vaciar();
 
-      // Limpiar observaciones/hojas Shingo almacenadas localmente (no tocar DB remota)
-      try {
-        await cache.limpiarObservaciones();
-      } catch (_) {}
-
-      // Reset en memoria de las hojas Shingo y persistir vacío
-      try {
-        shingo.reiniciar();
-        await shingo.guardar();
-      } catch (_) {}
+      // Quitar de memoria las hojas Shingo (siguen guardadas por empresa).
+      shingo.cerrarEmpresa();
 
       // Detener suscripciones locales (si existieran) y resetear notifiers en memoria
       try {

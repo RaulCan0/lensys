@@ -30,7 +30,15 @@ class ScatterBubbleChart extends StatelessWidget {
     required this.data,
     this.principleNames = ShingoCatalogo.principios,
     this.isDetail = false,
+    this.onToque,
+    this.seleccionado,
   });
+
+  /// Al tocar un elemento (o su nombre) avisa cuál, para filtrar.
+  final ValueChanged<String>? onToque;
+
+  /// Elemento elegido: los demás se ven atenuados.
+  final String? seleccionado;
 
   @override
   Widget build(BuildContext context) {
@@ -44,7 +52,15 @@ class ScatterBubbleChart extends StatelessWidget {
           return ScatterSpot(
             d.x.clamp(minX, maxX),
             d.y.clamp(minY, maxY),
-            dotPainter: FlDotCirclePainter(color: d.color, radius: d.radius),
+            dotPainter: FlDotCirclePainter(
+              color:
+                  seleccionado == null ||
+                          principleNames.indexOf(seleccionado!) ==
+                              d.y.round() - 1
+                      ? d.color
+                      : d.color.withAlpha(70),
+              radius: d.radius,
+            ),
           );
         }).toList();
 
@@ -96,13 +112,23 @@ class ScatterBubbleChart extends StatelessWidget {
                       if (idx >= 1 && idx <= principleNames.length) {
                         return Padding(
                           padding: const EdgeInsets.only(right: 4.0),
-                          child: Text(
-                            principleNames[idx - 1],
-                            style: const TextStyle(
-                              fontSize: 13,
-                              color: Colors.black,
+                          child: InkWell(
+                            onTap:
+                                onToque == null
+                                    ? null
+                                    : () => onToque!(principleNames[idx - 1]),
+                            child: Text(
+                              principleNames[idx - 1],
+                              style: TextStyle(
+                                fontWeight:
+                                    seleccionado == principleNames[idx - 1]
+                                        ? FontWeight.bold
+                                        : null,
+                                fontSize: 13,
+                                color: Colors.black,
+                              ),
+                              textAlign: TextAlign.right,
                             ),
-                            textAlign: TextAlign.right,
                           ),
                         );
                       }
@@ -138,6 +164,12 @@ class ScatterBubbleChart extends StatelessWidget {
               scatterTouchData: ScatterTouchData(
                 enabled: true,
                 handleBuiltInTouches: true,
+                touchCallback: (evento, r) {
+                  final p = r?.touchedSpot?.spot;
+                  if (evento is FlTapUpEvent && p != null) {
+                    onToque?.call(principleNames[p.y.round() - 1]);
+                  }
+                },
                 touchTooltipData: ScatterTouchTooltipData(
                   getTooltipItems:
                       (ScatterSpot spot) => ScatterTooltipItem(

@@ -108,7 +108,33 @@ class ShingoRepository {
         .select()
         .eq('empresa_id', empresaId)
         .eq('evaluacion_id', evaluacionId);
-    final rows = List<Map<String, dynamic>>.from(resp as List);
+    return _armarHojas(List<Map<String, dynamic>>.from(resp as List));
+  }
+
+  /// Hojas de la evaluación más reciente de la empresa (cada vez que se abre
+  /// una empresa el id de la evaluación cambia). Vacío si no hay.
+  Future<Map<String, ShingoResultData>> cargarHojasRecientes(
+    String empresaId,
+  ) async {
+    final rows = List<Map<String, dynamic>>.from(
+      await _client
+          .from('shingo_hojas')
+          .select()
+          .eq('empresa_id', empresaId)
+          .order('created_at'),
+    );
+    if (rows.isEmpty) return {};
+    final ultima = rows.last['evaluacion_id'];
+    // En orden de fecha: si una hoja está repetida, queda la última.
+    return _armarHojas([
+      for (final r in rows)
+        if (r['evaluacion_id'] == ultima) r,
+    ]);
+  }
+
+  static Map<String, ShingoResultData> _armarHojas(
+    List<Map<String, dynamic>> rows,
+  ) {
     final Map<String, ShingoResultData> newTabla = {};
     for (final row in rows) {
       final categoria = row['categoria']?.toString() ?? 'Sin categoría';

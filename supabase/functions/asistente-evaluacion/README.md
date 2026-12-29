@@ -35,4 +35,10 @@ La app envía la empresa, la pantalla abierta (comportamiento, cargo, calificaci
 
 La función calcula con código, no con la IA: la cobertura por rol, el promedio y la dispersión de cada comportamiento por rol, la diferencia en puntos contra el estimado documental, los pendientes con más puntos en juego y el puntaje proyectado. Claude recibe ese estado y el prediagnóstico (en caché por empresa) y responde con sugerencias. Nunca cambia calificaciones.
 
-Escala en sitio: 0-5 → 0%, 10%, 30%, 50%, 70%, 90%.
+Escala en sitio: 0-5 → 0%, 20%, 40%, 60%, 80%, 100%, como la app. Las Guidelines puntúan en el tope del rango a lo que cumple los descriptores del nivel; el 0 es propio de la app.
+
+## Apego a las Shingo Guidelines
+
+Todas las consultas a la IA llevan la base `_shared/conocimiento_shingo.ts` y las reglas de `escala.ts`: usar solo la base, decir cuando algo no está en ella y calificar con los cinco lentes. Los descriptores de cada nivel salen de la base; no se escriben en otro lugar.
+
+Prueba: `deno test --allow-read supabase/functions/asistente-evaluacion/`.

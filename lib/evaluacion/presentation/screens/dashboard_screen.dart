@@ -1,368 +1,272 @@
-// ignore_for_file: use_build_context_synchronously, curly_braces_in_flow_control_structures
-
-import 'package:lensys/evaluacion/domain/models/reporte_comportamiento.dart';
-import 'package:lensys/evaluacion/domain/nivel.dart';
-import 'package:lensys/evaluacion/domain/reporte_builder.dart';
-import 'package:lensys/evaluacion/domain/scoring_service.dart';
-import 'package:lensys/evaluacion/application/modelo_evaluacion.dart';
-import 'package:lensys/evaluacion/application/sistemas.dart';
-import 'package:lensys/evaluacion/domain/shingo_catalogo.dart';
-import 'package:lensys/evaluacion/reports/reporte_service.dart';
-import 'package:lensys/evaluacion/presentation/widgets/dashboard/dashboard_chart_card.dart';
-import 'package:lensys/evaluacion/presentation/widgets/dashboard/dashboard_sidebar.dart';
-import 'dart:async';
-import 'package:lensys/evaluacion/presentation/charts/multiring.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lensys/evaluacion/presentation/screens/chat_screen.dart';
-import 'package:lensys/evaluacion/presentation/widgets/drawer_lensys.dart';
-import 'package:lensys/evaluacion/domain/models/empresa.dart';
-import 'package:lensys/evaluacion/domain/models/dimension.dart';
+import 'package:lensys/evaluacion/application/modelo_evaluacion.dart';
 import 'package:lensys/evaluacion/application/repositorios.dart';
+import 'package:lensys/evaluacion/application/shingo_resultados.dart';
+import 'package:lensys/evaluacion/application/sistemas.dart';
 import 'package:lensys/evaluacion/application/tabla_datos.dart';
-import 'package:lensys/evaluacion/presentation/charts/scatter_bubble_chart.dart';
-import 'package:lensys/evaluacion/presentation/charts/grouped_bar_chart.dart';
-import 'package:lensys/evaluacion/presentation/charts/horizontal_bar_systems_chart.dart';
+import 'package:lensys/evaluacion/data/evaluacion_finalizada.dart';
+import 'package:lensys/evaluacion/domain/models/empresa.dart';
+import 'package:lensys/evaluacion/domain/reporte_builder.dart';
+import 'package:lensys/evaluacion/domain/scoring_service.dart';
+import 'package:lensys/evaluacion/domain/shingo_catalogo.dart';
+import 'package:lensys/evaluacion/presentation/charts/multiring.dart';
+import 'package:lensys/evaluacion/presentation/screens/chat_screen.dart';
+import 'package:lensys/evaluacion/presentation/widgets/dashboard/dashboard_chart_card.dart';
+import 'package:lensys/evaluacion/presentation/widgets/dashboard/dashboard_sidebar.dart';
+import 'package:lensys/evaluacion/presentation/widgets/dashboard/graficas_diagnostico.dart';
+import 'package:lensys/evaluacion/presentation/widgets/dashboard/resumen_evaluacion.dart';
+import 'package:lensys/evaluacion/presentation/widgets/drawer_lensys.dart';
+import 'package:lensys/evaluacion/presentation/widgets/prereporte/prereporte_widgets.dart';
+import 'package:lensys/evaluacion/presentation/widgets/shingo/tabla_resultados_shingo.dart';
+import 'package:lensys/evaluacion/presentation/widgets/tabla_puntuacion_global.dart';
+import 'package:lensys/evaluacion/reports/reporte_service.dart';
 
+/// Dashboard de la evaluación de la empresa: score y niveles arriba, avance por
+/// dimensión, tablas y las gráficas de principios, comportamientos y sistemas.
+///
+/// Todo sale de lo que captura el consultor. El prerreporte documental tiene
+/// su propia página (`PrereporteScreen`) y no suma al score.
 class DashboardScreen extends ConsumerStatefulWidget {
-  final String evaluacionId;
-  final Empresa empresa;
+  const DashboardScreen({super.key, required this.empresa});
 
-  const DashboardScreen({
-    super.key,
-    required this.evaluacionId,
-    required this.empresa,
-  });
+  final Empresa empresa;
 
   @override
   ConsumerState<DashboardScreen> createState() => _DashboardScreenState();
 }
 
 class _DashboardScreenState extends ConsumerState<DashboardScreen> {
-  final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
+  final _scaffoldKey = GlobalKey<ScaffoldState>();
 
-  // Datos crudos extraídos del cache o Supabase:
-  List<Map<String, dynamic>> _dimensionesRaw = [];
-
-  // Modelos procesados para gráficos:
-  List<Dimension> _dimensiones = [];
-
-  // Evaluación elegida para la empresa (ejes de las gráficas y textos de
-  // los reportes). Null mientras carga o si no se pudo leer.
   ModeloEvaluacion? _modelo;
-
-  List<String> get _comportamientos =>
-      _modelo?.comportamientos ?? ShingoCatalogo.comportamientos;
-  List<String> get _principios =>
-      _modelo?.principios ?? ShingoCatalogo.principios;
-
-  // Flag para saber si aún estamos cargando
-  bool _isLoading = true;
-  // Debounce timer para evitar recargas muy frecuentes al recibir notificaciones
-  Timer? _reloadTimer;
+  Object? _error;
+  bool _finalizada = false;
+  List<Map<String, dynamic>> _hallazgosSitio = const [];
+  bool _errorHallazgos = false;
 
   @override
   void initState() {
     super.initState();
-    _loadCachedOrRemoteData();
-    // Escuchar cambios globales de tablas (cuando se actualizan calificaciones/sistemas)
-    ref.listenManual(
-      tablaDatosProvider.select((s) => s.version),
-      (_, _) => _onTablasDataChanged(),
-    );
-    // Otro usuario pudo agregar sistemas: se vuelve a leer el catálogo
-    // (después del primer frame, Riverpod no permite hacerlo en el build).
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) ref.invalidate(sistemasCatalogoProvider);
-    });
+    // Riverpod no permite cambiar providers mientras se construye la pantalla.
+    WidgetsBinding.instance.addPostFrameCallback((_) => _cargar());
   }
 
-  void _onTablasDataChanged() {
-    // Debounce: esperar 300ms para agrupar múltiples cambios seguidos
-    _reloadTimer?.cancel();
-    _reloadTimer = Timer(const Duration(milliseconds: 300), () async {
-      if (!mounted) return;
-      debugPrint('🔔 Tablas cambiadas - recargando datos para dashboard');
-      await _loadCachedOrRemoteData();
-      if (!mounted) return;
-      setState(() {});
-    });
-  }
+  Future<void> _cargar() =>
+      Future.wait([_cargarEvaluacion(), _cargarHallazgos()]);
 
-  Future<void> _loadCachedOrRemoteData() async {
-    try {
-      _modelo = await ref.read(
-        modeloEvaluacionProvider(widget.empresa.id).future,
-      );
-    } catch (e) {
-      debugPrint('No se pudo leer el modelo de evaluación: $e');
-    }
-    final cacheService = ref.read(evaluacionCacheProvider);
-    final dashboardRepo = ref.read(dashboardRepositoryProvider);
-    await cacheService.init();
-
-    final dynamic rawTables = await cacheService.cargarTablas();
-
-    if (rawTables != null) {
-      // Si viene un Map<String, Map<String, List<Map<String, dynamic>>>>
-      final List<Map<String, dynamic>> flattened = [];
-      if (rawTables is Map<String, dynamic>) {
-        for (final dimEntry in rawTables.entries) {
-          final innerMap = dimEntry.value;
-          if (innerMap is Map<String, dynamic>) {
-            for (final listEntry in innerMap.entries) {
-              final rowsList = listEntry.value;
-              if (rowsList is List<dynamic>) {
-                for (final row in rowsList) {
-                  if (row is Map<String, dynamic>) {
-                    flattened.add(row);
-                  }
-                }
-              }
-            }
-          }
-        }
-        _dimensionesRaw = flattened;
-      }
-      // Si rawTables ya era List<Map<String, dynamic>>
-      else if (rawTables is List<dynamic>) {
-        _dimensionesRaw = rawTables.cast<Map<String, dynamic>>();
-      }
-    }
-
-    // Si no hay datos en caché, consultamos Supabase
-    if (_dimensionesRaw.isEmpty) {
-      try {
-        _dimensionesRaw = await dashboardRepo.detallesEvaluacion(
-          widget.evaluacionId,
-        );
-      } catch (e) {
-        debugPrint('Error cargando datos de Supabase: $e');
-        _dimensionesRaw = [];
-      }
-    }
-
-    if (_dimensionesRaw.isNotEmpty) {
-      _procesarDimensionesDesdeRaw(_dimensionesRaw);
-    }
-
+  /// Carga las calificaciones de ESTA empresa. No se dibuja nada antes: lo
+  /// que haya en memoria puede ser de otra.
+  Future<void> _cargarEvaluacion() async {
     if (!mounted) return;
     setState(() {
-      _isLoading = false;
+      _error = null;
+      _modelo = null;
     });
-  }
-
-  void _procesarDimensionesDesdeRaw(List<Map<String, dynamic>> raw) {
-    _dimensiones = ScoringService.procesarDimensiones(raw);
-    debugPrint('Dimensiones procesadas: ${_dimensiones.length}');
-    if (_dimensiones.isNotEmpty) {
-      debugPrint(
-        'Primera dimensión: ${_dimensiones.first.nombre}, promedio: ${_dimensiones.first.promedioGeneral}',
-      );
+    final id = widget.empresa.id;
+    final tablas = ref.read(tablaDatosProvider.notifier);
+    final shingo = ref.read(shingoProvider.notifier);
+    final escucha = ref.read(evaluacionAutoSyncProvider);
+    ref.invalidate(sistemasCatalogoProvider);
+    try {
+      final modelo = await ref.read(modeloEvaluacionProvider(id).future);
+      await tablas.sincronizarEmpresa(id);
+      await shingo.abrirEmpresa(id);
+      final finalizada = await EvaluacionFinalizada.esFinalizada(id);
+      if (!mounted) return;
+      setState(() {
+        _modelo = modelo;
+        _finalizada = finalizada;
+      });
+      escucha.iniciarEscucha(id).ignore();
+    } catch (e) {
+      if (mounted) setState(() => _error = e);
     }
   }
 
-  /// Datos para el gráfico MultiRing (promedio general por dimensión).
-  Map<String, double> _buildMultiringData() =>
-      ScoringService.datosMultiring(_dimensiones);
-
-  /// Puntos del gráfico principio-rol (promedio por cargo de cada principio).
-  List<ScatterData> _buildScatterData() {
-    const double dotRadius = 8.0;
-    const colores = {
-      Nivel.ejecutivo: Colors.orange,
-      Nivel.gerente: Colors.green,
-      Nivel.miembro: Colors.blue,
-    };
-    final list = [
-      for (final p in ScoringService.puntosPrincipioRol(
-        _dimensiones,
-        _dimensionesRaw,
-        principios: _principios,
-      ))
-        ScatterData(
-          x: p.x,
-          y: p.y,
-          color: colores[p.nivel]!,
-          radius: dotRadius,
-          cargo: p.nivel.etiqueta,
-        ),
-    ];
-    debugPrint('🎯 ScatterChart: Total ${list.length} puntos generados');
-    return list;
+  Future<void> _cargarHallazgos() async {
+    if (!mounted) return;
+    final repo = ref.read(prediagnosticoRepositoryProvider);
+    try {
+      final h = await repo.hallazgosDiagnostico(widget.empresa.id);
+      if (!mounted) return;
+      setState(() {
+        _hallazgosSitio = h;
+        _errorHallazgos = false;
+      });
+    } catch (e) {
+      if (mounted) setState(() => _errorHallazgos = true);
+      debugPrint('Sin hallazgos en sitio: $e');
+    }
   }
 
-  Map<String, List<double>> _buildGroupedBarData() =>
-      ScoringService.datosBarrasAgrupadas(
-        _dimensiones,
-        labels: _comportamientos,
-      );
+  List<Map<String, dynamic>> get _filas => [
+    for (final porAsociado in ref.read(tablaDatosProvider).tabla.values)
+      for (final filas in porAsociado.values) ...filas,
+  ];
 
-  /// Promedios por sistema con el catálogo de sistemas asociados (el mismo
-  /// del botón "Sistemas asociados"); mientras carga, el del modelo Shingo.
-  Map<String, Map<String, double>> _buildHorizontalBarsData(
-    List<String>? catalogo,
-  ) => ScoringService.datosBarrasSistemas(
-    _dimensionesRaw,
-    sistemasOrdenados: catalogo ?? ShingoCatalogo.sistemas,
-  );
-
-  Future<List<ReporteComportamiento>> _prepararDatosPdf() async {
-    final ModeloEvaluacion modelo = await ref.read(
-      modeloEvaluacionProvider(widget.empresa.id).future,
-    );
-    final benchmarkData = modelo.todasLasFilas;
-    return ReporteBuilder.construir(
-      raw: _dimensionesRaw,
-      dimensiones: _dimensiones,
-      benchmarkData: benchmarkData,
-    );
+  void _mensaje(String t) {
+    if (mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(t)));
+    }
   }
 
-  /// Genera y sube el reporte; [formato] es 'WORD', 'PDF' o 'EXCEL' y
-  /// [etiqueta] el nombre que se muestra ('Word', 'PDF', 'Excel').
-  Future<void> _generarReporte(
-    String formato,
-    String etiqueta,
-    List<String> recomendaciones,
-  ) async {
-    final storage = ref.read(storageRepositoryProvider);
-    final datos = await _prepararDatosPdf();
-    final nombreEmpresa = widget.empresa.nombre;
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text('Generando reporte $etiqueta...')));
+  /// Genera y sube el reporte ('word' | 'pdf' | 'excel').
+  Future<void> _generarReporte(String formato) async {
+    final modelo = _modelo;
+    if (modelo == null) return;
+    final filas = _filas;
+    _mensaje('Generando reporte...');
     await ReporteService.generarYSubirReporte(
-      formato: formato,
-      datos: datos,
-      nombreEmpresa: nombreEmpresa,
-      recomendaciones: recomendaciones,
-      storage: storage,
-      onStatus: (msg) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(msg)));
-      },
+      formato: formato.toUpperCase(),
+      datos: ReporteBuilder.construir(
+        raw: filas,
+        dimensiones: ScoringService.procesarDimensiones(filas),
+        benchmarkData: modelo.todasLasFilas,
+      ),
+      nombreEmpresa: widget.empresa.nombre,
+      recomendaciones: const [],
+      storage: ref.read(storageRepositoryProvider),
+      onStatus: _mensaje,
     );
-  }
-
-  Future<void> _onReporteSeleccionado(String formato) async {
-    // Los reportes se generan sin recomendaciones.
-    final recomendaciones = <String>[];
-    if (formato == 'word') {
-      await _generarReporte('WORD', 'Word', recomendaciones);
-    } else if (formato == 'pdf') {
-      await _generarReporte('PDF', 'PDF', recomendaciones);
-    } else if (formato == 'excel') {
-      await _generarReporte('EXCEL', 'Excel', recomendaciones);
-    }
   }
 
   @override
-  Widget build(BuildContext context) {
-    if (_isLoading) {
-      return const Scaffold(body: Center(child: CircularProgressIndicator()));
-    }
-
-    // Preparar datos para el gráfico de sistemas
-    final horizontalData = _buildHorizontalBarsData(
-      ref.watch(sistemasCatalogoProvider).value,
-    );
-
-    return Scaffold(
-      key: _scaffoldKey,
-
-      // Drawer izquierdo para chat (80% del ancho)
-      drawer: const SizedBox(child: ChatWidgetDrawer()),
-
-      // EndDrawer derecho normal (sin envolver en SizedBox)
-      endDrawer: const DrawerLensys(),
-
-      appBar: AppBar(
-        backgroundColor: const Color(0xFF003056),
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Colors.white),
-          onPressed: () {
-            Navigator.of(context).pop();
-          },
-        ),
-        title: Text(
-          'Dashboard - ${widget.empresa.nombre}',
-          style: const TextStyle(color: Colors.white, fontSize: 20),
-        ),
-        centerTitle: true,
+  Widget build(BuildContext context) => Scaffold(
+    key: _scaffoldKey,
+    backgroundColor: fondoPre,
+    drawer: const SizedBox(child: ChatWidgetDrawer()),
+    endDrawer: const DrawerLensys(),
+    appBar: AppBar(
+      backgroundColor: azulPre,
+      leading: IconButton(
+        icon: const Icon(Icons.arrow_back, color: Colors.white),
+        tooltip: 'Regresar',
+        onPressed: () => Navigator.of(context).pop(),
       ),
-
-      body: Row(
-        children: [
-          // ► Lado izquierdo: ListView con los 4 gráficos (ocupa todo el espacio restante)
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 12.0),
-              child: ListView(
-                padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                children: [
-                  DashboardChartCard(
-                    color: const Color.fromARGB(255, 218, 221, 221),
-                    title: 'PROGRESO DIMENSION',
-                    child: MultiRingChart(
-                      puntosObtenidos: _buildMultiringData(),
-                      isDetail: false,
-                    ),
-                  ),
-
-                  DashboardChartCard(
-                    color: const Color.fromARGB(255, 225, 226, 226),
-                    title: 'EVALUACION-PRINCIPIO-ROL',
-                    child: ScatterBubbleChart(
-                      key: ValueKey(
-                        'scatter_${DateTime.now().millisecondsSinceEpoch}',
-                      ),
-                      data: _buildScatterData(),
-                      principleNames: _principios,
-                      isDetail: false,
-                    ),
-                  ),
-
-                  DashboardChartCard(
-                    color: const Color.fromARGB(255, 225, 226, 226),
-                    title: 'EVALUACION COMPORTAMIENTO-ROL',
-                    child: GroupedBarChart(
-                      data: _buildGroupedBarData(),
-                      labels: _comportamientos,
-                      minY: 0,
-                      maxY: 5,
-                    ),
-                  ),
-
-                  DashboardChartCard(
-                    color: const Color.fromARGB(255, 225, 226, 226),
-                    title: 'EVALUACION SISTEMAS-ROL',
-                    child: HorizontalBarSystemsChart(
-                      data: horizontalData,
-                      sistemasOrdenados: horizontalData.keys.toList(),
-                      minY: 0,
-                      maxY: 5, // Adecuado para promedios en escala 0-5
-                    ),
-                  ),
-
-                  const SizedBox(height: 24),
-                ],
-              ),
+      title: Text(
+        'Dashboard - ${widget.empresa.nombre}',
+        style: const TextStyle(color: Colors.white, fontSize: 20),
+      ),
+      centerTitle: true,
+      actions: [
+        IconButton(
+          icon: const Icon(Icons.refresh, color: Colors.white),
+          tooltip: 'Actualizar',
+          onPressed: _cargar,
+        ),
+        IconButton(
+          icon: const Icon(Icons.menu, color: Colors.white),
+          tooltip: 'Menú',
+          onPressed: () => _scaffoldKey.currentState?.openEndDrawer(),
+        ),
+      ],
+    ),
+    body: Row(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Expanded(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [..._diagnostico()],
             ),
           ),
-          DashboardSidebar(
-            onAbrirChat: () => _scaffoldKey.currentState?.openDrawer(),
-            onGenerarReporte: _onReporteSeleccionado,
-          ),
-        ],
-      ),
-    );
-  }
+        ),
+        DashboardSidebar(
+          onAbrirChat: () => _scaffoldKey.currentState?.openDrawer(),
+          onGenerarReporte: _generarReporte,
+        ),
+      ],
+    ),
+  );
 
-  @override
-  void dispose() {
-    _reloadTimer?.cancel();
-    super.dispose();
+  List<Widget> _diagnostico() {
+    ref.watch(tablaDatosProvider.select((s) => s.version));
+    ref.watch(shingoProvider.select((s) => s.version));
+    final catalogo = ref.watch(sistemasCatalogoProvider).value;
+    final modelo = _modelo;
+    if (_error != null) {
+      return [
+        Panel(
+          titulo: 'No se pudo leer la evaluación',
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('$_error'),
+              const SizedBox(height: 12),
+              ElevatedButton(
+                onPressed: _cargarEvaluacion,
+                child: const Text('Reintentar'),
+              ),
+            ],
+          ),
+        ),
+      ];
+    }
+    if (modelo == null) {
+      return const [
+        Padding(
+          padding: EdgeInsets.all(24),
+          child: Center(child: CircularProgressIndicator()),
+        ),
+      ];
+    }
+
+    final tabla = ref.read(tablaDatosProvider).tabla;
+    final hojas = ref.read(shingoProvider).tabla;
+    final filas = _filas;
+    final promedios = ScoringService.promediosPorDimensionYCargo(tabla);
+    final datos = DatosEvaluacion(tabla: tabla, hojas: hojas, modelo: modelo);
+    final categorias = datos.categorias;
+    return [
+      ResumenEvaluacion(datos: datos),
+      DashboardChartCard(
+        color: fondoGrafica,
+        title: 'PROGRESO DIMENSION',
+        child: MultiRingChart(
+          // La misma suma ponderada de la tabla de score.
+          puntosObtenidos: {
+            for (final d in ShingoCatalogo.dimensiones)
+              d.nombre:
+                  TablaPuntuacionGlobal.puntosDimension(promedios, d.id) /
+                  d.puntosMaximos *
+                  5,
+          },
+        ),
+      ),
+      TablasEvaluacion(datos: datos),
+      GraficasDiagnostico(
+        filas: filas,
+        modelo: modelo,
+        sistemas: catalogo ?? ShingoCatalogo.sistemas,
+        hallazgos: _hallazgosSitio,
+        errorHallazgos: _errorHallazgos,
+      ),
+      DashboardChartCard(
+        color: fondoGrafica,
+        title: 'RESULTADOS POR CATEGORÍA',
+        child: barrasPre(
+          etiquetas: [
+            for (final r in categorias)
+              r.categoria.split('>').last.trim().replaceAll('/', ' / '),
+          ],
+          series: [
+            [for (final r in categorias) r.porcentaje / 100],
+          ],
+          colores: const [azulPre],
+          alto: 430,
+        ),
+      ),
+      Panel(
+        titulo: 'Score global',
+        child: TablaPuntuacionGlobal(promediosPorDimension: promedios),
+      ),
+      Panel(
+        titulo: 'Resultados',
+        child: TablaResultadosShingo(resultados: hojas, editable: !_finalizada),
+      ),
+    ];
   }
 }

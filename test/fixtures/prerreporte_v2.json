@@ -1,0 +1,1384 @@
+{
+ "version": 2,
+ "tipo": "prerreporte_documental",
+ "empresa": "Empresa de prueba",
+ "empresa_id": "e1",
+ "generado": "2026-12-22T17:00:00.000Z",
+ "base_conocimiento": "shingo-v16.0-2026.1",
+ "aviso": "Prerreporte preliminar basado solo en documentos. No es la evaluación oficial Shingo, no asigna puntuaciones y no determina si la organización está lista para el reconocimiento. Todo debe validarse en la visita presencial.",
+ "ambiguedades": [
+  "La escala de resultados no trae descriptores para los niveles 2 (21–40%) y 4 (61–80%): cualquier lectura intermedia requiere validación del consultor.",
+  "Las Guidelines nombran los comportamientos ideales como ejemplos, no como lista de verificación: que falte uno no es por sí solo una brecha.",
+  "Las definiciones completas de cada principio están en el Shingo Model Booklet, que no forma parte de las referencias.",
+  "La solicitud de información no asigna clave a la logística de la visita (sección 5): las claves L1–L5 son internas de Lensys."
+ ],
+ "documentos": [
+  {
+   "nombre": "Plan_estrategico.pdf",
+   "leido": "PDF completo",
+   "tipo": "Plan estratégico",
+   "resumen": "Propósito, objetivos 2024–2026 e iniciativas por área.",
+   "claves": [
+    "G1",
+    "G2"
+   ],
+   "pertenece": "misma",
+   "organizacion": "Empresa de prueba",
+   "usado": true
+  },
+  {
+   "nombre": "Reporte_de_sistemas.docx",
+   "leido": "texto + 4 imágenes",
+   "tipo": "Inventario de sistemas",
+   "resumen": "Fichas de sistemas y comportamientos.",
+   "claves": [
+    "G6"
+   ],
+   "pertenece": "misma",
+   "organizacion": "Empresa de prueba",
+   "usado": true
+  },
+  {
+   "nombre": "Otra_empresa.xlsx",
+   "leido": "texto",
+   "tipo": "",
+   "resumen": "",
+   "claves": [],
+   "pertenece": "otra",
+   "organizacion": "Otra SA",
+   "usado": false
+  }
+ ],
+ "avisos": [
+  "Otra_empresa.xlsx: se excluyó porque parece de otra organización (Otra SA). El encabezado es de Otra SA."
+ ],
+ "perfil": {
+  "nombre": "Empresa de prueba",
+  "sector": "Alimentos",
+  "descripcion": "Procesadora de alimentos con dos plantas.",
+  "colaboradores_total": 640,
+  "proposito_y_principios": "Alimentar con calidad y respeto por las personas.",
+  "cultura": "Encuesta anual con 82% de participación."
+ },
+ "sedes": [],
+ "poblacion": [],
+ "resumen": {
+  "general": "La empresa documenta un sistema de ideas con datos y una estrategia que no llega a piso.",
+  "fortalezas": "Participación en ideas.",
+  "oportunidades": "Despliegue de la estrategia.",
+  "vacios": "Faltan resultados por unidad."
+ },
+ "checklist": [
+  {
+   "clave": "G1",
+   "grupo": "Información global",
+   "requisito": "Propósito, misión, visión, valores y comportamientos esperados",
+   "detalle": "Documento vigente y cómo se comunica.",
+   "prioridad": "A",
+   "estado": "Completo",
+   "motivo": "Vienen propósito, visión y valores.",
+   "falta": "",
+   "fuentes": [
+    {
+     "id": "E1",
+     "documento": "Plan_estrategico.pdf",
+     "ubicacion": "pág. 3"
+    }
+   ]
+  },
+  {
+   "clave": "G2",
+   "grupo": "Información global",
+   "requisito": "Plan estratégico y su despliegue",
+   "detalle": "Objetivos, iniciativas y cómo bajan a áreas y niveles.",
+   "prioridad": "A",
+   "estado": "Incompleto",
+   "motivo": "Hay plan, no su despliegue.",
+   "falta": "Despliegue a mandos medios y piso.",
+   "fuentes": [
+    {
+     "id": "E2",
+     "documento": "Plan_estrategico.pdf",
+     "ubicacion": "pág. 8"
+    }
+   ]
+  },
+  {
+   "clave": "G3",
+   "grupo": "Información global",
+   "requisito": "Organigrama con personas por director y gerente",
+   "detalle": "Estructura, responsables y número de personas.",
+   "prioridad": "A",
+   "estado": "No entregado",
+   "motivo": "No se encontró en los documentos entregados.",
+   "falta": "Estructura, responsables y número de personas.",
+   "fuentes": []
+  },
+  {
+   "clave": "G4",
+   "grupo": "Información global",
+   "requisito": "Historia de la transformación",
+   "detalle": "Inicio, etapas, logros y situación actual de la mejora.",
+   "prioridad": "A",
+   "estado": "No entregado",
+   "motivo": "No se encontró en los documentos entregados.",
+   "falta": "Inicio, etapas, logros y situación actual de la mejora.",
+   "fuentes": []
+  },
+  {
+   "clave": "G5",
+   "grupo": "Información global",
+   "requisito": "Tablero de resultados o Balanced Scorecard",
+   "detalle": "KPI con meta e historia.",
+   "prioridad": "A",
+   "estado": "No entregado",
+   "motivo": "No se encontró en los documentos entregados.",
+   "falta": "KPI con meta e historia.",
+   "fuentes": []
+  },
+  {
+   "clave": "G6",
+   "grupo": "Información global",
+   "requisito": "Inventario de sistemas corporativos",
+   "detalle": "Una ficha por sistema.",
+   "prioridad": "A",
+   "estado": "Incompleto",
+   "motivo": "Una ficha está vacía.",
+   "falta": "Ficha completa del tablero.",
+   "fuentes": [
+    {
+     "id": "E4",
+     "documento": "Reporte_de_sistemas.docx",
+     "ubicacion": "Sistemas"
+    }
+   ]
+  },
+  {
+   "clave": "G7",
+   "grupo": "Información global",
+   "requisito": "Encuesta de cultura, clima o compromiso",
+   "detalle": "Metodología, población, muestra, fecha y resultados.",
+   "prioridad": "A",
+   "estado": "No entregado",
+   "motivo": "No se encontró en los documentos entregados.",
+   "falta": "Metodología, población, muestra, fecha y resultados.",
+   "fuentes": []
+  },
+  {
+   "clave": "G8",
+   "grupo": "Información global",
+   "requisito": "Políticas de gestión de personas",
+   "detalle": "Reclutamiento, inducción, desarrollo y reconocimiento.",
+   "prioridad": "B",
+   "estado": "No entregado",
+   "motivo": "No se encontró en los documentos entregados.",
+   "falta": "Reclutamiento, inducción, desarrollo y reconocimiento.",
+   "fuentes": []
+  },
+  {
+   "clave": "G9",
+   "grupo": "Información global",
+   "requisito": "Seguridad, salud y sostenibilidad",
+   "detalle": "Políticas, programas e informes.",
+   "prioridad": "B",
+   "estado": "No entregado",
+   "motivo": "No se encontró en los documentos entregados.",
+   "falta": "Políticas, programas e informes.",
+   "fuentes": []
+  },
+  {
+   "clave": "G10",
+   "grupo": "Información global",
+   "requisito": "Comunicación interna",
+   "detalle": "Medios, frecuencia y ejemplos.",
+   "prioridad": "B",
+   "estado": "No entregado",
+   "motivo": "No se encontró en los documentos entregados.",
+   "falta": "Medios, frecuencia y ejemplos.",
+   "fuentes": []
+  },
+  {
+   "clave": "G11",
+   "grupo": "Información global",
+   "requisito": "Voz del cliente y desarrollo de proveedores",
+   "detalle": "Cómo se escucha y se desarrolla.",
+   "prioridad": "B",
+   "estado": "No entregado",
+   "motivo": "No se encontró en los documentos entregados.",
+   "falta": "Cómo se escucha y se desarrolla.",
+   "fuentes": []
+  },
+  {
+   "clave": "G12",
+   "grupo": "Información global",
+   "requisito": "Auditorías, certificaciones y diagnósticos previos",
+   "detalle": "Informes y planes de acción.",
+   "prioridad": "B",
+   "estado": "No entregado",
+   "motivo": "No se encontró en los documentos entregados.",
+   "falta": "Informes y planes de acción.",
+   "fuentes": []
+  },
+  {
+   "clave": "G13",
+   "grupo": "Información global",
+   "requisito": "Contactos",
+   "detalle": "Responsables de la información y de la visita.",
+   "prioridad": "A",
+   "estado": "No entregado",
+   "motivo": "No se encontró en los documentos entregados.",
+   "falta": "Responsables de la información y de la visita.",
+   "fuentes": []
+  },
+  {
+   "clave": "RC1",
+   "grupo": "Resultados corporativos",
+   "requisito": "Seguridad, ambiente y moral (corporativo)",
+   "detalle": "Serie de 3 años con meta, unidad y sentido.",
+   "prioridad": "A",
+   "estado": "No entregado",
+   "motivo": "No se encontró en los documentos entregados.",
+   "falta": "Serie de 3 años con meta, unidad y sentido.",
+   "fuentes": []
+  },
+  {
+   "clave": "RC2",
+   "grupo": "Resultados corporativos",
+   "requisito": "Finanzas, costo y productividad (corporativo)",
+   "detalle": "Serie de 3 años con meta, unidad y sentido.",
+   "prioridad": "A",
+   "estado": "No entregado",
+   "motivo": "No se encontró en los documentos entregados.",
+   "falta": "Serie de 3 años con meta, unidad y sentido.",
+   "fuentes": []
+  },
+  {
+   "clave": "RC3",
+   "grupo": "Resultados corporativos",
+   "requisito": "Entrega (corporativo)",
+   "detalle": "Serie de 3 años con meta, unidad y sentido.",
+   "prioridad": "B",
+   "estado": "No entregado",
+   "motivo": "No se encontró en los documentos entregados.",
+   "falta": "Serie de 3 años con meta, unidad y sentido.",
+   "fuentes": []
+  },
+  {
+   "clave": "RC4",
+   "grupo": "Resultados corporativos",
+   "requisito": "Calidad (corporativo)",
+   "detalle": "Serie de 3 años con meta, unidad y sentido.",
+   "prioridad": "B",
+   "estado": "No entregado",
+   "motivo": "No se encontró en los documentos entregados.",
+   "falta": "Serie de 3 años con meta, unidad y sentido.",
+   "fuentes": []
+  },
+  {
+   "clave": "RC5",
+   "grupo": "Resultados corporativos",
+   "requisito": "Satisfacción del cliente (corporativo)",
+   "detalle": "Serie de 3 años con meta, unidad y sentido.",
+   "prioridad": "A",
+   "estado": "No entregado",
+   "motivo": "No se encontró en los documentos entregados.",
+   "falta": "Serie de 3 años con meta, unidad y sentido.",
+   "fuentes": []
+  },
+  {
+   "clave": "U1",
+   "grupo": "Información por unidad",
+   "requisito": "Perfil de la unidad",
+   "detalle": "Productos, procesos, turnos y clientes.",
+   "prioridad": "A",
+   "estado": "No entregado",
+   "motivo": "No se encontró en los documentos entregados.",
+   "falta": "Productos, procesos, turnos y clientes.",
+   "fuentes": []
+  },
+  {
+   "clave": "U2",
+   "grupo": "Información por unidad",
+   "requisito": "Plantilla por nivel, área y turno",
+   "detalle": "Base para la muestra de entrevistas.",
+   "prioridad": "A",
+   "estado": "No entregado",
+   "motivo": "No se encontró en los documentos entregados.",
+   "falta": "Base para la muestra de entrevistas.",
+   "fuentes": []
+  },
+  {
+   "clave": "U3",
+   "grupo": "Información por unidad",
+   "requisito": "Organigrama de la unidad",
+   "detalle": "Líderes, gerentes y personas a cargo.",
+   "prioridad": "A",
+   "estado": "No entregado",
+   "motivo": "No se encontró en los documentos entregados.",
+   "falta": "Líderes, gerentes y personas a cargo.",
+   "fuentes": []
+  },
+  {
+   "clave": "U4",
+   "grupo": "Información por unidad",
+   "requisito": "Mapa de procesos o VSM",
+   "detalle": "Flujo de valor de la unidad.",
+   "prioridad": "A",
+   "estado": "No entregado",
+   "motivo": "No se encontró en los documentos entregados.",
+   "falta": "Flujo de valor de la unidad.",
+   "fuentes": []
+  },
+  {
+   "clave": "U5",
+   "grupo": "Información por unidad",
+   "requisito": "Inventario de sistemas locales con ficha",
+   "detalle": "Propósito, responsable, comportamientos, funcionamiento, KPI/KBI, mejora y soporte.",
+   "prioridad": "A",
+   "estado": "No entregado",
+   "motivo": "No se encontró en los documentos entregados.",
+   "falta": "Propósito, responsable, comportamientos, funcionamiento, KPI/KBI, mejora y soporte.",
+   "fuentes": []
+  },
+  {
+   "clave": "U6",
+   "grupo": "Información por unidad",
+   "requisito": "Iniciativas de mejora de los últimos 3 años",
+   "detalle": "Qué se hizo, resultado y sostenimiento.",
+   "prioridad": "B",
+   "estado": "No entregado",
+   "motivo": "No se encontró en los documentos entregados.",
+   "falta": "Qué se hizo, resultado y sostenimiento.",
+   "fuentes": []
+  },
+  {
+   "clave": "U7",
+   "grupo": "Información por unidad",
+   "requisito": "Ejemplos de estándares y rutinas",
+   "detalle": "Trabajo estándar, tableros y juntas.",
+   "prioridad": "B",
+   "estado": "No entregado",
+   "motivo": "No se encontró en los documentos entregados.",
+   "falta": "Trabajo estándar, tableros y juntas.",
+   "fuentes": []
+  },
+  {
+   "clave": "U8",
+   "grupo": "Información por unidad",
+   "requisito": "Ideas recibidas e implementadas",
+   "detalle": "Datos por mes y por persona.",
+   "prioridad": "B",
+   "estado": "No entregado",
+   "motivo": "No se encontró en los documentos entregados.",
+   "falta": "Datos por mes y por persona.",
+   "fuentes": []
+  },
+  {
+   "clave": "RU1",
+   "grupo": "Resultados por unidad",
+   "requisito": "Seguridad, ambiente y moral (unidad)",
+   "detalle": "Serie mensual de 3 años con meta, unidad y sentido.",
+   "prioridad": "A",
+   "estado": "No entregado",
+   "motivo": "No se encontró en los documentos entregados.",
+   "falta": "Serie mensual de 3 años con meta, unidad y sentido.",
+   "fuentes": []
+  },
+  {
+   "clave": "RU2",
+   "grupo": "Resultados por unidad",
+   "requisito": "Finanzas, costo y productividad (unidad)",
+   "detalle": "Serie mensual de 3 años con meta, unidad y sentido.",
+   "prioridad": "A",
+   "estado": "No entregado",
+   "motivo": "No se encontró en los documentos entregados.",
+   "falta": "Serie mensual de 3 años con meta, unidad y sentido.",
+   "fuentes": []
+  },
+  {
+   "clave": "RU3",
+   "grupo": "Resultados por unidad",
+   "requisito": "Entrega (unidad)",
+   "detalle": "Serie mensual de 3 años con meta, unidad y sentido.",
+   "prioridad": "A",
+   "estado": "No entregado",
+   "motivo": "No se encontró en los documentos entregados.",
+   "falta": "Serie mensual de 3 años con meta, unidad y sentido.",
+   "fuentes": []
+  },
+  {
+   "clave": "RU4",
+   "grupo": "Resultados por unidad",
+   "requisito": "Calidad (unidad)",
+   "detalle": "Serie mensual de 3 años con meta, unidad y sentido.",
+   "prioridad": "A",
+   "estado": "No entregado",
+   "motivo": "No se encontró en los documentos entregados.",
+   "falta": "Serie mensual de 3 años con meta, unidad y sentido.",
+   "fuentes": []
+  },
+  {
+   "clave": "RU5",
+   "grupo": "Resultados por unidad",
+   "requisito": "Satisfacción del cliente (unidad)",
+   "detalle": "Serie mensual de 3 años con meta, unidad y sentido.",
+   "prioridad": "B",
+   "estado": "No entregado",
+   "motivo": "No se encontró en los documentos entregados.",
+   "falta": "Serie mensual de 3 años con meta, unidad y sentido.",
+   "fuentes": []
+  },
+  {
+   "clave": "L1",
+   "grupo": "Logística de la visita",
+   "requisito": "Coordinador local",
+   "detalle": "Persona de enlace para la visita.",
+   "prioridad": "A",
+   "estado": "No entregado",
+   "motivo": "No se encontró en los documentos entregados.",
+   "falta": "Persona de enlace para la visita.",
+   "fuentes": []
+  },
+  {
+   "clave": "L2",
+   "grupo": "Logística de la visita",
+   "requisito": "Lista de personas para entrevistas",
+   "detalle": "Por nivel, área y turno.",
+   "prioridad": "A",
+   "estado": "No entregado",
+   "motivo": "No se encontró en los documentos entregados.",
+   "falta": "Por nivel, área y turno.",
+   "fuentes": []
+  },
+  {
+   "clave": "L3",
+   "grupo": "Logística de la visita",
+   "requisito": "Requisitos de acceso y seguridad",
+   "detalle": "Equipo, permisos e inducción.",
+   "prioridad": "A",
+   "estado": "No entregado",
+   "motivo": "No se encontró en los documentos entregados.",
+   "falta": "Equipo, permisos e inducción.",
+   "fuentes": []
+  },
+  {
+   "clave": "L4",
+   "grupo": "Logística de la visita",
+   "requisito": "Sala, turnos y reuniones diarias",
+   "detalle": "Horarios de juntas y cambios de turno.",
+   "prioridad": "A",
+   "estado": "No entregado",
+   "motivo": "No se encontró en los documentos entregados.",
+   "falta": "Horarios de juntas y cambios de turno.",
+   "fuentes": []
+  },
+  {
+   "clave": "L5",
+   "grupo": "Logística de la visita",
+   "requisito": "Transporte",
+   "detalle": "Traslados entre sedes.",
+   "prioridad": "B",
+   "estado": "No entregado",
+   "motivo": "No se encontró en los documentos entregados.",
+   "falta": "Traslados entre sedes.",
+   "fuentes": []
+  }
+ ],
+ "sistemas": [
+  {
+   "nombre": "Mi Idea Cuenta",
+   "categoria": "Generación e implementación de ideas",
+   "descripcion": "Captura y seguimiento de ideas de mejora.",
+   "proposito": "Que cada persona mejore su trabajo.",
+   "responsable": "Mejora continua",
+   "alcance": "Dos plantas",
+   "funcionamiento": "Revisión semanal en tablero.",
+   "comportamientos_esperados": "Proponer e implementar ideas.",
+   "mejora": "",
+   "kpi": [
+    {
+     "nombre": "Ideas por colaborador",
+     "descripcion": "Ideas registradas al mes por persona"
+    }
+   ],
+   "kbi": [
+    {
+     "nombre": "Líderes que responden en 48 horas",
+     "descripcion": ""
+    }
+   ],
+   "falta": "No explica cómo se mejora el sistema.",
+   "ubicacion": "Ficha 1",
+   "dimension": "D2",
+   "fuentes": [
+    {
+     "id": "E7",
+     "documento": "Reporte_de_sistemas.docx",
+     "ubicacion": "Ficha 1"
+    }
+   ]
+  },
+  {
+   "nombre": "Tablero de control",
+   "categoria": "Gestión visual",
+   "descripcion": "Tableros por línea.",
+   "proposito": "",
+   "responsable": "",
+   "alcance": "",
+   "funcionamiento": "",
+   "comportamientos_esperados": "",
+   "mejora": "",
+   "kpi": [],
+   "kbi": [],
+   "falta": "Propósito e indicadores.",
+   "ubicacion": "Ficha 2",
+   "dimension": "D2",
+   "fuentes": [
+    {
+     "id": "E8",
+     "documento": "Reporte_de_sistemas.docx",
+     "ubicacion": "Ficha 2"
+    }
+   ]
+  }
+ ],
+ "indicadores": [
+  {
+   "categoria": "Seguridad, ambiente y moral",
+   "indicador": "Ideas por colaborador",
+   "descripcion": "",
+   "tipo": "KPI",
+   "sistema": "Mi Idea Cuenta",
+   "unidad": "ideas/mes",
+   "sentido": "Subir",
+   "meta": "0.40",
+   "alcance": "Corporativo",
+   "lectura": "Sube los tres años y alcanza la meta en 2026.",
+   "ubicacion": "Resultados",
+   "serie": [
+    {
+     "periodo": "2024",
+     "valor": 0.18,
+     "meta": 0.3
+    },
+    {
+     "periodo": "2025",
+     "valor": 0.31,
+     "meta": 0.35
+    },
+    {
+     "periodo": "2026",
+     "valor": 0.42,
+     "meta": 0.4
+    }
+   ],
+   "fuentes": [
+    {
+     "id": "E9",
+     "documento": "Reporte_de_sistemas.docx",
+     "ubicacion": "Resultados"
+    }
+   ]
+  }
+ ],
+ "logros": [
+  {
+   "categoria": "Seguridad, ambiente y moral",
+   "logro": "Más ideas por colaborador",
+   "resultado": "De 0.18 a 0.42 ideas al mes (2024–2026)",
+   "texto": "Crece cada año y supera la meta en 2026.",
+   "fuentes": [
+    {
+     "id": "E5",
+     "documento": "Reporte_de_sistemas.docx",
+     "ubicacion": "Resultados"
+    }
+   ]
+  }
+ ],
+ "lentes": [
+  {
+   "categoria": "Seguridad, ambiente y moral",
+   "lente": "Estabilidad",
+   "situacion": "Sin información",
+   "declarado": "",
+   "evidencia": "",
+   "por_validar": "",
+   "fuentes": []
+  },
+  {
+   "categoria": "Seguridad, ambiente y moral",
+   "lente": "Tendencia y nivel",
+   "situacion": "Evidencia disponible",
+   "declarado": "Mejora sostenida.",
+   "evidencia": "Tres años al alza.",
+   "por_validar": "Datos por planta.",
+   "fuentes": [
+    {
+     "id": "E9",
+     "documento": "Reporte_de_sistemas.docx",
+     "ubicacion": "Resultados"
+    }
+   ]
+  },
+  {
+   "categoria": "Seguridad, ambiente y moral",
+   "lente": "Alineación",
+   "situacion": "Solo declarado",
+   "declarado": "Meta corporativa.",
+   "evidencia": "",
+   "por_validar": "Meta por área.",
+   "fuentes": [
+    {
+     "id": "E9",
+     "documento": "Reporte_de_sistemas.docx",
+     "ubicacion": "Resultados"
+    }
+   ]
+  },
+  {
+   "categoria": "Seguridad, ambiente y moral",
+   "lente": "Mejora",
+   "situacion": "Sin información",
+   "declarado": "",
+   "evidencia": "",
+   "por_validar": "",
+   "fuentes": []
+  },
+  {
+   "categoria": "Finanzas, costo y productividad",
+   "lente": "Estabilidad",
+   "situacion": "Sin información",
+   "declarado": "",
+   "evidencia": "",
+   "por_validar": "",
+   "fuentes": []
+  },
+  {
+   "categoria": "Finanzas, costo y productividad",
+   "lente": "Tendencia y nivel",
+   "situacion": "Sin información",
+   "declarado": "",
+   "evidencia": "",
+   "por_validar": "",
+   "fuentes": []
+  },
+  {
+   "categoria": "Finanzas, costo y productividad",
+   "lente": "Alineación",
+   "situacion": "Sin información",
+   "declarado": "",
+   "evidencia": "",
+   "por_validar": "",
+   "fuentes": []
+  },
+  {
+   "categoria": "Finanzas, costo y productividad",
+   "lente": "Mejora",
+   "situacion": "Sin información",
+   "declarado": "",
+   "evidencia": "",
+   "por_validar": "",
+   "fuentes": []
+  },
+  {
+   "categoria": "Entrega",
+   "lente": "Estabilidad",
+   "situacion": "Sin información",
+   "declarado": "",
+   "evidencia": "",
+   "por_validar": "",
+   "fuentes": []
+  },
+  {
+   "categoria": "Entrega",
+   "lente": "Tendencia y nivel",
+   "situacion": "Sin información",
+   "declarado": "",
+   "evidencia": "",
+   "por_validar": "",
+   "fuentes": []
+  },
+  {
+   "categoria": "Entrega",
+   "lente": "Alineación",
+   "situacion": "Sin información",
+   "declarado": "",
+   "evidencia": "",
+   "por_validar": "",
+   "fuentes": []
+  },
+  {
+   "categoria": "Entrega",
+   "lente": "Mejora",
+   "situacion": "Sin información",
+   "declarado": "",
+   "evidencia": "",
+   "por_validar": "",
+   "fuentes": []
+  },
+  {
+   "categoria": "Calidad",
+   "lente": "Estabilidad",
+   "situacion": "Sin información",
+   "declarado": "",
+   "evidencia": "",
+   "por_validar": "",
+   "fuentes": []
+  },
+  {
+   "categoria": "Calidad",
+   "lente": "Tendencia y nivel",
+   "situacion": "Sin información",
+   "declarado": "",
+   "evidencia": "",
+   "por_validar": "",
+   "fuentes": []
+  },
+  {
+   "categoria": "Calidad",
+   "lente": "Alineación",
+   "situacion": "Sin información",
+   "declarado": "",
+   "evidencia": "",
+   "por_validar": "",
+   "fuentes": []
+  },
+  {
+   "categoria": "Calidad",
+   "lente": "Mejora",
+   "situacion": "Sin información",
+   "declarado": "",
+   "evidencia": "",
+   "por_validar": "",
+   "fuentes": []
+  },
+  {
+   "categoria": "Satisfacción del cliente",
+   "lente": "Estabilidad",
+   "situacion": "Sin información",
+   "declarado": "",
+   "evidencia": "",
+   "por_validar": "",
+   "fuentes": []
+  },
+  {
+   "categoria": "Satisfacción del cliente",
+   "lente": "Tendencia y nivel",
+   "situacion": "Sin información",
+   "declarado": "",
+   "evidencia": "",
+   "por_validar": "",
+   "fuentes": []
+  },
+  {
+   "categoria": "Satisfacción del cliente",
+   "lente": "Alineación",
+   "situacion": "Sin información",
+   "declarado": "",
+   "evidencia": "",
+   "por_validar": "",
+   "fuentes": []
+  },
+  {
+   "categoria": "Satisfacción del cliente",
+   "lente": "Mejora",
+   "situacion": "Sin información",
+   "declarado": "",
+   "evidencia": "",
+   "por_validar": "",
+   "fuentes": []
+  }
+ ],
+ "roles": [
+  {
+   "rol": "ejecutivos",
+   "texto": "Sin evidencia documental suficiente para este nivel.",
+   "aspectos": []
+  },
+  {
+   "rol": "gerentes",
+   "texto": "Reciben metas y revisan ideas.",
+   "aspectos": [
+    {
+     "tipo": "Oportunidad",
+     "area_o_cargo": "Gerencias",
+     "texto": "No bajan las metas a su equipo.",
+     "fuentes": [
+      {
+       "id": "E3",
+       "documento": "Plan_estrategico.pdf",
+       "ubicacion": "pág. 9"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "rol": "miembros",
+   "texto": "Participan con ideas.",
+   "aspectos": [
+    {
+     "tipo": "Fortaleza",
+     "area_o_cargo": "",
+     "texto": "Implementan sus propias ideas.",
+     "fuentes": [
+      {
+       "id": "E6",
+       "documento": "Reporte_de_sistemas.docx",
+       "ubicacion": "Resultados"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "hallazgos": [
+  {
+   "id": "H01",
+   "tipo": "Fortaleza",
+   "titulo": "Las ideas crecen y se implementan",
+   "descripcion": "El sistema tiene seguimiento semanal y serie de tres años.",
+   "evidencia": "De 0.18 a 0.42 ideas por persona al mes.",
+   "sistema": "Mi Idea Cuenta",
+   "dimension_id": "D2",
+   "principio_id": "P03",
+   "observaciones": "No distingue por planta.",
+   "recomendacion": "Ver el tablero en ambas plantas.",
+   "prioridad": "Media",
+   "origen": "Documental preliminar",
+   "fuentes": [
+    {
+     "id": "E5",
+     "documento": "Reporte_de_sistemas.docx",
+     "ubicacion": "Resultados"
+    }
+   ],
+   "sustento": "Con evidencia documental"
+  },
+  {
+   "id": "H02",
+   "tipo": "Oportunidad",
+   "titulo": "La estrategia no llega a piso",
+   "descripcion": "Las metas se detienen en gerencia.",
+   "evidencia": "El plan solo asigna metas a gerencias.",
+   "sistema": "Despliegue de la estrategia",
+   "dimension_id": "D3",
+   "principio_id": "P09",
+   "observaciones": "",
+   "recomendacion": "Preguntar a operativos por la meta del área.",
+   "prioridad": "Alta",
+   "origen": "Documental preliminar",
+   "fuentes": [
+    {
+     "id": "E3",
+     "documento": "Plan_estrategico.pdf",
+     "ubicacion": "pág. 9"
+    }
+   ],
+   "sustento": "Con evidencia documental"
+  },
+  {
+   "id": "H03",
+   "tipo": "Brecha de información",
+   "titulo": "Sin resultados por unidad",
+   "descripcion": "No se entregaron series por planta.",
+   "evidencia": "",
+   "sistema": "",
+   "dimension_id": "D4",
+   "principio_id": null,
+   "observaciones": "",
+   "recomendacion": "Pedir las series.",
+   "prioridad": "Crítica",
+   "origen": "Documental preliminar",
+   "fuentes": [],
+   "sustento": "Información no entregada"
+  }
+ ],
+ "gemba": [
+  {
+   "tema": "Sistema a investigar",
+   "titulo": "Tablero de control",
+   "detalle": "La ficha no explica su propósito ni sus indicadores.",
+   "sistema": "Tablero de control",
+   "lugar": "Líneas de producción",
+   "hallazgos": [],
+   "fuentes": [
+    {
+     "id": "E8",
+     "documento": "Reporte_de_sistemas.docx",
+     "ubicacion": "Ficha 2"
+    }
+   ]
+  },
+  {
+   "tema": "Fortaleza a verificar",
+   "titulo": "Implementación de ideas",
+   "detalle": "Revisar ideas cerradas y quién las hizo.",
+   "sistema": "Mi Idea Cuenta",
+   "lugar": "Tablero de ideas",
+   "hallazgos": [
+    "H01"
+   ],
+   "fuentes": [
+    {
+     "id": "E6",
+     "documento": "Reporte_de_sistemas.docx",
+     "ubicacion": "Resultados"
+    }
+   ]
+  },
+  {
+   "tema": "Evidencia a solicitar",
+   "titulo": "Series mensuales por planta",
+   "detalle": "Tres años con meta.",
+   "sistema": "",
+   "lugar": "",
+   "hallazgos": [
+    "H03"
+   ],
+   "fuentes": []
+  }
+ ],
+ "guia_presencial": {
+  "objetivo": "Comprobar si las prácticas documentadas ocurren en piso.",
+  "contexto": "Procesadora de alimentos con dos plantas y 640 personas.",
+  "recomendaciones": [
+   "Empieza por el tablero de ideas."
+  ]
+ },
+ "guia": [
+  {
+   "rol": "ejecutivos",
+   "dimension_id": "D3",
+   "principio_id": "P09",
+   "lugar": "Dirección",
+   "pregunta": "¿Cómo sabes que la meta llegó a cada línea?",
+   "observar": "Si da ejemplos concretos",
+   "lente": "Alcance",
+   "hallazgos": [
+    "H02"
+   ],
+   "id": "Q01",
+   "valida": "H02"
+  },
+  {
+   "rol": "gerentes",
+   "dimension_id": "D3",
+   "principio_id": "P09",
+   "lugar": "Junta diaria",
+   "pregunta": "¿Cómo conviertes tu meta en metas del equipo?",
+   "observar": "Tablero del área",
+   "lente": "Rol",
+   "hallazgos": [
+    "H02"
+   ],
+   "id": "Q02",
+   "valida": "H02"
+  },
+  {
+   "rol": "miembros",
+   "dimension_id": "D2",
+   "principio_id": "P03",
+   "lugar": "Línea",
+   "pregunta": "¿Qué idea tuya se implementó?",
+   "observar": "Que la muestre",
+   "lente": "Frecuencia",
+   "hallazgos": [
+    "H01"
+   ],
+   "id": "Q03",
+   "valida": "H01"
+  }
+ ],
+ "comportamientos": [
+  {
+   "id": "1",
+   "nombre": "Soporte",
+   "nombre_shingo": "Soporte",
+   "principio_id": "P01",
+   "principio": "Respetar a cada individuo",
+   "dimension_id": "1",
+   "definicion": "La organización invierte en que cada persona crezca y desarrolle su potencial.",
+   "declarados_por_la_empresa": []
+  },
+  {
+   "id": "2",
+   "nombre": "Reconocimiento",
+   "nombre_shingo": "Reconocimiento",
+   "principio_id": "P01",
+   "principio": "Respetar a cada individuo",
+   "dimension_id": "1",
+   "definicion": "Se agradece y reconoce a tiempo el aporte de cada persona.",
+   "declarados_por_la_empresa": []
+  },
+  {
+   "id": "3",
+   "nombre": "Comunidad",
+   "nombre_shingo": "Comunidad",
+   "principio_id": "P01",
+   "principio": "Respetar a cada individuo",
+   "dimension_id": "1",
+   "definicion": "Lugar de trabajo física y emocionalmente seguro, y cuidado del entorno y del medio ambiente.",
+   "declarados_por_la_empresa": []
+  },
+  {
+   "id": "4",
+   "nombre": "Liderazgo de Servidor",
+   "nombre_shingo": "Liderazgo de Servidor",
+   "principio_id": "P02",
+   "principio": "Liderar con humildad",
+   "dimension_id": "1",
+   "definicion": "El líder pone primero las necesidades de su equipo y lo apoya para que tenga éxito.",
+   "declarados_por_la_empresa": []
+  },
+  {
+   "id": "5",
+   "nombre": "Valorar",
+   "nombre_shingo": "Valorar",
+   "principio_id": "P02",
+   "principio": "Liderar con humildad",
+   "dimension_id": "1",
+   "definicion": "Admitir errores y debilidades propias y aprender de los demás sin miedo.",
+   "declarados_por_la_empresa": []
+  },
+  {
+   "id": "6",
+   "nombre": "Empoderar",
+   "nombre_shingo": "Empoderar",
+   "principio_id": "P02",
+   "principio": "Liderar con humildad",
+   "dimension_id": "1",
+   "definicion": "Delegar decisiones al nivel adecuado y confiar en quien hace el trabajo.",
+   "declarados_por_la_empresa": [
+    {
+     "rol": "gerentes",
+     "sistema": "Mi Idea Cuenta",
+     "comportamiento": "Responde las ideas de su equipo",
+     "autoevaluacion": "Amarillo",
+     "frecuencia": "Semanal",
+     "observacion": "",
+     "documento": "Reporte_de_sistemas.docx"
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "nombre": "Mentalidad",
+   "nombre_shingo": "Mentalidad",
+   "principio_id": "P03",
+   "principio": "Buscar la perfección",
+   "dimension_id": "2",
+   "definicion": "Cuestionar el 'siempre se ha hecho así' y seguir mejorando lo ya mejorado.",
+   "declarados_por_la_empresa": []
+  },
+  {
+   "id": "8",
+   "nombre": "Estructura",
+   "nombre_shingo": "Estructura",
+   "principio_id": "P03",
+   "principio": "Buscar la perfección",
+   "dimension_id": "2",
+   "definicion": "Mejorar con un método (PDCA, A3, Kaizen), no de forma improvisada.",
+   "declarados_por_la_empresa": []
+  },
+  {
+   "id": "9",
+   "nombre": "Reflexionar",
+   "nombre_shingo": "Reflexionar",
+   "principio_id": "P04",
+   "principio": "Abrazar el pensamiento científico",
+   "dimension_id": "2",
+   "definicion": "Decidir después de analizar a fondo el problema y aprender de lo ocurrido.",
+   "declarados_por_la_empresa": []
+  },
+  {
+   "id": "10",
+   "nombre": "Análisis",
+   "nombre_shingo": "Análisis",
+   "principio_id": "P04",
+   "principio": "Abrazar el pensamiento científico",
+   "dimension_id": "2",
+   "definicion": "Probar ideas y decidir con datos y hechos, no con opiniones.",
+   "declarados_por_la_empresa": []
+  },
+  {
+   "id": "11",
+   "nombre": "Colaborar",
+   "nombre_shingo": "Colaborar",
+   "principio_id": "P04",
+   "principio": "Abrazar el pensamiento científico",
+   "dimension_id": "2",
+   "definicion": "Pedir y usar las ideas de quienes están más cerca del trabajo.",
+   "declarados_por_la_empresa": []
+  },
+  {
+   "id": "12",
+   "nombre": "Comprender",
+   "nombre_shingo": "Comprender",
+   "principio_id": "P05",
+   "principio": "Enfocarse en el proceso",
+   "dimension_id": "2",
+   "definicion": "Ir al gemba a observar el proceso real antes de opinar o decidir.",
+   "declarados_por_la_empresa": []
+  },
+  {
+   "id": "13",
+   "nombre": "Diseño",
+   "nombre_shingo": "Diseño",
+   "principio_id": "P05",
+   "principio": "Enfocarse en el proceso",
+   "dimension_id": "2",
+   "definicion": "Diseñar los procesos para que el desperdicio no ocurra o se haga visible.",
+   "declarados_por_la_empresa": []
+  },
+  {
+   "id": "14",
+   "nombre": "Atribución",
+   "nombre_shingo": "Atribución",
+   "principio_id": "P05",
+   "principio": "Enfocarse en el proceso",
+   "dimension_id": "2",
+   "definicion": "Ante un problema, revisar primero el proceso y el estándar, no culpar a la persona.",
+   "declarados_por_la_empresa": []
+  },
+  {
+   "id": "15",
+   "nombre": "A Prueba de Errores",
+   "nombre_shingo": "A Prueba de Errores",
+   "principio_id": "P06",
+   "principio": "Asegurar la calidad en la fuente",
+   "dimension_id": "2",
+   "definicion": "Procesos que evitan el error o lo detectan y detienen al instante.",
+   "declarados_por_la_empresa": []
+  },
+  {
+   "id": "16",
+   "nombre": "Propiedad",
+   "nombre_shingo": "Propiedad",
+   "principio_id": "P06",
+   "principio": "Asegurar la calidad en la fuente",
+   "dimension_id": "2",
+   "definicion": "Cada persona se siente dueña de la calidad de su trabajo.",
+   "declarados_por_la_empresa": []
+  },
+  {
+   "id": "17",
+   "nombre": "Conectar",
+   "nombre_shingo": "Conectar",
+   "principio_id": "P06",
+   "principio": "Asegurar la calidad en la fuente",
+   "dimension_id": "2",
+   "definicion": "Cada persona entiende cómo su trabajo afecta al siguiente proceso.",
+   "declarados_por_la_empresa": []
+  },
+  {
+   "id": "18",
+   "nombre": "Ininterrumpido",
+   "nombre_shingo": "Ininterrumpido",
+   "principio_id": "P07",
+   "principio": "Mejorar el flujo y jalón de valor",
+   "dimension_id": "2",
+   "definicion": "El trabajo fluye sin esperas ni paros entre pasos.",
+   "declarados_por_la_empresa": []
+  },
+  {
+   "id": "19",
+   "nombre": "Demanda",
+   "nombre_shingo": "Demanda",
+   "principio_id": "P07",
+   "principio": "Mejorar el flujo y jalón de valor",
+   "dimension_id": "2",
+   "definicion": "Producir solo lo que el cliente pide, cuando lo pide.",
+   "declarados_por_la_empresa": []
+  },
+  {
+   "id": "20",
+   "nombre": "Eliminar",
+   "nombre_shingo": "Eliminar",
+   "principio_id": "P07",
+   "principio": "Mejorar el flujo y jalón de valor",
+   "dimension_id": "2",
+   "definicion": "Buscar y quitar desperdicios como parte del trabajo diario.",
+   "declarados_por_la_empresa": []
+  },
+  {
+   "id": "21",
+   "nombre": "Optimizar",
+   "nombre_shingo": "Optimizar",
+   "principio_id": "P08",
+   "principio": "Pensar sistémicamente",
+   "dimension_id": "3",
+   "definicion": "Mejorar mi área sin perjudicar a otras; pensar en el sistema completo.",
+   "declarados_por_la_empresa": []
+  },
+  {
+   "id": "22",
+   "nombre": "Impacto",
+   "nombre_shingo": "Impacto",
+   "principio_id": "P08",
+   "principio": "Pensar sistémicamente",
+   "dimension_id": "3",
+   "definicion": "Saber cómo mi trabajo y mis cambios afectan a otras áreas.",
+   "declarados_por_la_empresa": []
+  },
+  {
+   "id": "23",
+   "nombre": "Alinear",
+   "nombre_shingo": "Alinear",
+   "principio_id": "P09",
+   "principio": "Crear constancia de propósito",
+   "dimension_id": "3",
+   "definicion": "El propósito guía las decisiones y las metas de todos.",
+   "declarados_por_la_empresa": []
+  },
+  {
+   "id": "24",
+   "nombre": "Aclarar",
+   "nombre_shingo": "Aclarar",
+   "principio_id": "P09",
+   "principio": "Crear constancia de propósito",
+   "dimension_id": "3",
+   "definicion": "Todos entienden para qué existe la empresa y qué aporta a la sociedad.",
+   "declarados_por_la_empresa": []
+  },
+  {
+   "id": "25",
+   "nombre": "Comunicar",
+   "nombre_shingo": "Comunicar",
+   "principio_id": "P09",
+   "principio": "Crear constancia de propósito",
+   "dimension_id": "3",
+   "definicion": "El propósito y las metas se comunican y se notan en el día a día.",
+   "declarados_por_la_empresa": []
+  },
+  {
+   "id": "26",
+   "nombre": "Relación",
+   "nombre_shingo": "Relación",
+   "principio_id": "P10",
+   "principio": "Crear valor para el cliente",
+   "dimension_id": "3",
+   "definicion": "Mantener relación cercana con clientes para anticipar sus necesidades.",
+   "declarados_por_la_empresa": []
+  },
+  {
+   "id": "27",
+   "nombre": "Valor",
+   "nombre_shingo": "Valor",
+   "principio_id": "P10",
+   "principio": "Crear valor para el cliente",
+   "dimension_id": "3",
+   "definicion": "Saber qué valora realmente el cliente y compartirlo con toda la organización.",
+   "declarados_por_la_empresa": []
+  },
+  {
+   "id": "28",
+   "nombre": "Medida",
+   "nombre_shingo": "Medida",
+   "principio_id": "P10",
+   "principio": "Crear valor para el cliente",
+   "dimension_id": "3",
+   "definicion": "Medir el avance contra los objetivos para saber dónde estamos.",
+   "declarados_por_la_empresa": []
+  }
+ ],
+ "encuesta": [
+  {
+   "pregunta": "Mi líder escucha mis ideas",
+   "anio": 2025,
+   "media": 3.6
+  },
+  {
+   "pregunta": "Mi líder escucha mis ideas",
+   "anio": 2026,
+   "media": 3.9
+  }
+ ],
+ "evidencias": [
+  {
+   "id": "E1",
+   "documento": "Plan_estrategico.pdf",
+   "ubicacion": "pág. 3",
+   "tipo": "requisito",
+   "texto": "G1 (Completa): Propósito, visión y valores"
+  },
+  {
+   "id": "E2",
+   "documento": "Plan_estrategico.pdf",
+   "ubicacion": "pág. 8",
+   "tipo": "requisito",
+   "texto": "G2 (Parcial): Objetivos e iniciativas. Falta: Despliegue a mandos medios y piso"
+  },
+  {
+   "id": "E3",
+   "documento": "Plan_estrategico.pdf",
+   "ubicacion": "pág. 9",
+   "tipo": "Oportunidad",
+   "texto": "Las metas por área solo llegan a nivel gerencia (gerentes. Despliegue de la estrategia)"
+  },
+  {
+   "id": "E4",
+   "documento": "Reporte_de_sistemas.docx",
+   "ubicacion": "Sistemas",
+   "tipo": "requisito",
+   "texto": "G6 (Parcial): Dos fichas. Falta: KBI de un sistema"
+  },
+  {
+   "id": "E5",
+   "documento": "Reporte_de_sistemas.docx",
+   "ubicacion": "Resultados",
+   "tipo": "logro",
+   "texto": "Seguridad, ambiente y moral: Más ideas por colaborador. De 0.18 a 0.42 ideas al mes. Periodo: 2024–2026"
+  },
+  {
+   "id": "E6",
+   "documento": "Reporte_de_sistemas.docx",
+   "ubicacion": "Resultados",
+   "tipo": "Fortaleza",
+   "texto": "68% de las ideas las implementa quien las propone (miembros. Ideas)"
+  },
+  {
+   "id": "E7",
+   "documento": "Reporte_de_sistemas.docx",
+   "ubicacion": "Ficha 1",
+   "tipo": "sistema",
+   "texto": "Sistema Mi Idea Cuenta [Generación e implementación de ideas]: Captura y seguimiento de ideas de mejora.. Propósito: Que cada persona mejore su trabajo.. Revisión semanal en tablero.. Comportamientos: Proponer e implementar ideas.. KPI: Ideas por colaborador. KBI: Líderes que responden en 48 horas. Falta: No explica cómo se mejora el sistema."
+  },
+  {
+   "id": "E8",
+   "documento": "Reporte_de_sistemas.docx",
+   "ubicacion": "Ficha 2",
+   "tipo": "sistema",
+   "texto": "Sistema Tablero de control [Gestión visual]: Tableros por línea.. KPI: no declarados. KBI: no declarados. Falta: Propósito e indicadores."
+  },
+  {
+   "id": "E9",
+   "documento": "Reporte_de_sistemas.docx",
+   "ubicacion": "Resultados",
+   "tipo": "indicador",
+   "texto": "KPI Ideas por colaborador [Seguridad, ambiente y moral, Corporativo]: Sube los tres años y alcanza la meta en 2026.. Unidad: ideas/mes. Meta: 0.40. Datos: 2024: 0.18 (meta 0.3); 2025: 0.31 (meta 0.35); 2026: 0.42 (meta 0.4)"
+  },
+  {
+   "id": "E10",
+   "documento": "Reporte_de_sistemas.docx",
+   "ubicacion": "",
+   "tipo": "cultura",
+   "texto": "Encuesta anual con 82% de participación."
+  }
+ ],
+ "documentos_analizados": [
+  {
+   "nombre": "Plan_estrategico.pdf",
+   "leido": "PDF completo"
+  },
+  {
+   "nombre": "Reporte_de_sistemas.docx",
+   "leido": "texto + 4 imágenes"
+  },
+  {
+   "nombre": "Otra_empresa.xlsx",
+   "leido": "texto"
+  }
+ ]
+}
